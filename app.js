@@ -1,508 +1,482 @@
 (() => {
-  const ITCH_URL = 'https://yunfeiliu1986.itch.io/late-night-convenience-store';
-
   const I18N = {
     en: {
-      navCast: 'Characters',
-      navPlay: 'Play Web Demo',
-      coverSub: 'Three nights behind the corner counter',
-      s2Title: 'A cup of cocoa before closing',
-      s2Body:
-        'Old Zhang runs the register with tired eyes and a careful memory. Whether you hand over the warm cocoa or keep it on the counter changes how the third night remembers you.',
-      s3Title: 'Rain against the glass, clues in the notebook',
-      s3Body:
-        'Review every conversation in the dialogue backlog and track unread items as regular customers step in from the storm. Small choices accumulate across three connected shifts.',
-      s4Title: 'Three endings waiting at four a.m.',
-      s4Body:
-        'Officer Chen arrives with an unfinished case file just before dawn. Connect the evidence you gathered across all three nights to unlock one of three distinct epilogues.',
-      s5Title: 'Clock in for your first shift in the browser',
-      s5Body:
-        'Play the complete three-night WebGL vertical slice right away with bilingual English and Chinese support, clue tracking, and branching outcomes.',
-      ctaPlay: 'Play Web Demo',
-      ctaCast: 'Meet the Cast',
-      ctaStudio: 'About This Landing Page',
-      playModalTitle: 'Play Midnight Shift (WebGL)',
-      playModalLead:
-        'Built in Unity WebGL as a focused three-night narrative vertical slice. Runs directly in desktop and mobile browsers with zero backend setup.',
-      playFact1: 'Three connected nights with three unlockable endings',
-      playFact2: 'Dialogue backlog, clue notebook, and bilingual EN / 中文 switch',
-      playFact3: 'Build: WebPlaytest v0.1.4 (Unity WebGL)',
-      playLaunchBtn: 'Open on itch.io',
-      closeBtn: 'Back to Preview',
-      castModalTitle: 'Late-Night Regulars',
-      castModalLead: 'Every visitor brings an unfinished story through the sliding glass doors.',
-      castLaozhangName: 'Old Zhang',
-      castLaozhangDesc:
-        'Veteran shopkeeper who notices every missing item on the shelf and keeps hot cocoa ready for cold shifts.',
-      castXiaoyaName: 'Xiaoya',
-      castXiaoyaDesc:
-        'A frequent midnight visitor carrying unspoken worries and a key clue to the second night.',
-      castChenName: 'Officer Chen',
-      castChenDesc:
-        'Night patrol officer piecing together the truth behind the neighborhood case before dawn.',
-      castStudentName: 'The Cram Student',
-      castStudentDesc:
-        'Stops by for late coffee and tests your empathy during busy midnight hours.',
-      castDrunkName: 'The Late Commuter',
-      castDrunkDesc:
-        'A weary regular whose small talk hides details worth checking in your clue notebook.',
-      studioModalTitle: '2.5D Parallax Game Landing Page',
-      studioModalLead:
-        'This microsite separates scene backgrounds, character cutouts, and foreground counters into depth planes driven by scroll and pointer motion, exported as a zero-build static bundle.',
-      studioFact1: 'Pure HTML, CSS, and vanilla JS with WebP depth layers',
-      studioFact2: 'Verified with multi-viewport Playwright pixel-contrast QA',
-      studioFact3: 'Ready for instant deployment on Vercel or Cloudflare Pages',
-      scrollCue: 'Scroll to begin',
-      chapterNavLabel: 'Story chapters',
-      ch0: 'Opening',
-      ch1: 'Night One',
-      ch2: 'Night Two',
-      ch3: 'Night Three',
-      ch4: 'Play Demo',
+      pageTitle: 'Midnight Shift | Three-Night Narrative RPG',
+      brandName: 'Midnight Shift',
+      navScenes: 'Scenes',
+      navCast: 'Regulars',
+      navStory: 'Three Nights',
+      navPlay: 'Play Free',
+      audioOff: 'Sound: Off',
+      audioOn: 'Sound: On',
+      heroTitle: 'Midnight Shift',
+      heroLead:
+        'Rain outside, secrets at the register. One cup of hot cocoa can change who walks out alive before 4:00 a.m.',
+      heroCta: 'Play Free in Browser',
+      scenesTitle: 'Behind the counter at 2:00 a.m.',
+      scenesLead:
+        'Step through three nights of quiet tension. Choose what to say and see how the shift turns beneath your feet.',
+      tabNight1: 'Night One: Old Zhang',
+      tabNight2: 'Night Two: Xiaoya',
+      tabNight3: 'Night Three: Officer Chen',
+      resetChoice: 'Try the other choice',
+      continueItch: 'Continue full shift on itch.io →',
+      castTitle: 'Everyone who steps in from the rain has something to hide',
+      castLead:
+        'Five regulars cross your threshold between midnight and dawn. Remember their words carefully.',
+      cast1Name: 'Old Zhang',
+      cast1Role: 'Storekeeper',
+      cast1Quote:
+        '"Take the register for three nights. Don\'t ask why the freezer stays locked after two."',
+      cast2Name: 'Xiaoya',
+      cast2Role: 'Midnight Regular',
+      cast2Quote:
+        '"If someone in a blue raincoat asks whether I stopped by tonight, you didn\'t see me."',
+      cast3Name: 'Officer Chen',
+      cast3Role: 'Night Patrol',
+      cast3Quote:
+        '"Three witnesses gave three different timelines. Only your receipt log tells the truth."',
+      cast4Name: 'The Cram Student',
+      cast4Role: '3:00 AM Coffee',
+      cast4Quote:
+        '"I only came in for black coffee, so why was that girl crying by the alley?"',
+      cast5Name: 'The Late Commuter',
+      cast5Role: 'Last Train Home',
+      cast5Quote:
+        '"Funny thing about umbrellas. People always leave them behind when they\'re running."',
+      storyTitle: 'Small kindnesses, sharper lies, three ways to dawn',
+      pillar1Title: 'Every choice echoes across shifts',
+      pillar1Desc:
+        'Handing over a warm drink, withholding a name, or checking the clock changes how regulars trust you on Night Three.',
+      pillar2Title: 'Piece together contradictions in your notebook',
+      pillar2Desc:
+        'Review past conversations in the dialogue log and cross-check alibis before Officer Chen closes the file.',
+      pillar3Title: 'One sitting, three distinct endings',
+      pillar3Desc:
+        'Play the complete three-night vertical slice directly in your browser with instant English and Chinese switching.',
+      closingTitle: 'The sliding doors just chimed. Your shift starts now.',
+      closingLead:
+        'No downloads or accounts required. Step behind the counter in your browser on itch.io.',
+      closingCta: 'Play Free on itch.io',
+      footerCopy: 'Midnight Shift. A three-night narrative RPG playable in your browser.',
+      footerLink: 'Open itch.io Page',
     },
     zh: {
-      navCast: '登场角色',
-      navPlay: '立即试玩',
-      coverSub: '暴雨三夜 · 便利店守夜值班实录',
-      s2Title: '打烊前递出的那杯热可可',
-      s2Body:
-        '老张守着收银台，眼神疲惫却记性极好。在第一夜把热可可递出去还是留在柜台，会在第三夜的对话里悄然回响。',
-      s3Title: '雨打玻璃门，线索记进笔记本',
-      s3Body:
-        '随时打开对话回看核对细节，留意背包与线索本的未读提示。暴雨夜推门而入的每位熟客，都把伏笔留在了三夜流转之中。',
-      s4Title: '凌晨四点，通往三种结局的路口',
-      s4Body:
-        '天亮前陈警官带着悬案卷宗来到柜台。把前三夜收集到的证物与善意串联起来，揭开便利店背后的三种收尾。',
-      s5Title: '推开玻璃门，在浏览器开始第一夜值班',
-      s5Body:
-        '完整三夜叙事 WebGL 试玩切片，支持中英双语实时切换、对话历史回看与多分支结局，打开网页即可试玩。',
-      ctaPlay: '立即试玩 Web 版',
-      ctaCast: '查看角色档案',
-      ctaStudio: '关于本视差落地页',
-      playModalTitle: '深夜便利店 Web 版 (WebGL 试玩)',
-      playModalLead:
-        '基于 Unity WebGL 打造的“三夜本地战役”独立叙事切片，无需登录与后端，打开浏览器即可体验。',
-      playFact1: '三夜连续剧情与 3 种可解锁结局进度提示',
-      playFact2: '内置对话历史回看、线索本未读标记与中英双语切换',
-      playFact3: '当前构建版本：WebPlaytest v0.1.4',
-      playLaunchBtn: '前往 itch.io 试玩',
-      closeBtn: '返回页面',
-      castModalTitle: '深夜推门而入的人',
-      castModalLead: '玻璃门叮咚作响，每个人都在雨夜里带着未说完的故事。',
-      castLaozhangName: '老张',
-      castLaozhangDesc: '守着便利店的老店主，熟知货架上的每一处变化，总为夜班留着热可可。',
-      castXiaoyaName: '小雅',
-      castXiaoyaDesc: '深夜常客，话语背后藏着第二夜最关键的情感线索与心事。',
-      castChenName: '陈警官',
-      castChenDesc: '夜巡片警，赶在天亮前调查街区悬案，核对每条留下的细节。',
-      castStudentName: '夜读学生',
-      castStudentDesc: '半夜来买咖啡提神的学生，在忙碌的夜班间隙考验你的同理心。',
-      castDrunkName: '加班归客',
-      castDrunkDesc: '疲惫的深夜常客，看似随口的醉话里藏着值得记录的线索。',
-      studioModalTitle: '2.5D 景深视差游戏官网',
-      studioModalLead:
-        '本页面将远景、角色中景与柜台近景拆分为真实透明深度平面，由滚动进度与指针微动协同驱动，输出零构建纯静态包。',
-      studioFact1: '纯原生 HTML / CSS / JS 与轻量 WebP 分层素材',
-      studioFact2: '通过多视口 Playwright 像素级对比度自动化自测',
-      studioFact3: '可直接一键部署至 Vercel 或 Cloudflare Pages',
-      scrollCue: '向下滚动开始值班',
-      chapterNavLabel: '剧情章节导航',
-      ch0: '序幕',
-      ch1: '第一夜',
-      ch2: '第二夜',
-      ch3: '第三夜',
-      ch4: '开始试玩',
+      pageTitle: '深夜便利店 | 暴雨三夜叙事 RPG',
+      brandName: '深夜便利店',
+      navScenes: '实机片段',
+      navCast: '夜班熟客',
+      navStory: '三夜谜局',
+      navPlay: '免费试玩',
+      audioOff: '氛围音：关',
+      audioOn: '氛围音：开',
+      heroTitle: '深夜便利店',
+      heroLead:
+        '暴雨锁住整条街，也锁住了凌晨两点的秘密。递出或留下一杯热可可，将决定天亮前谁能推门离开。',
+      heroCta: '立即在浏览器免费试玩',
+      scenesTitle: '凌晨两点，收银台后的真实一夜',
+      scenesLead:
+        '点击下方对话选项，提前试探三夜里那些欲言又止的瞬间。',
+      tabNight1: '第一夜：老张',
+      tabNight2: '第二夜：小雅',
+      tabNight3: '第三夜：陈警官',
+      resetChoice: '换一个选择试试',
+      continueItch: '前往 itch.io 玩完整三夜 →',
+      castTitle: '每个推门避雨的人，都带着没说完的话',
+      castLead:
+        '从午夜到凌晨四点，五位熟客先后走进这间亮着暖灯的便利店。请记住他们说的每一句话。',
+      cast1Name: '老张',
+      cast1Role: '守夜店主',
+      cast1Quote: '“替我看三天夜班。两点之后不管听到什么响动，别去碰后面的冷库门。”',
+      cast2Name: '小雅',
+      cast2Role: '深夜常客',
+      cast2Quote: '“如果等会儿有人穿着蓝色雨衣进来打听，就说你今晚从没见过我。”',
+      cast3Name: '陈警官',
+      cast3Role: '夜巡片警',
+      cast3Quote: '“三个目击者给出了三份完全对不上的时间线，现在只有你的收银小票能作证。”',
+      cast4Name: '夜读学生',
+      cast4Role: '凌晨三点的咖啡',
+      cast4Quote: '“我只是来买罐黑咖啡提神，可刚才后巷里蹲着哭的那个女生是谁？”',
+      cast5Name: '加班归客',
+      cast5Role: '末班车后',
+      cast5Quote: '“人很奇怪，越是急着逃跑的时候，越会把雨伞忘在门口的伞架上。”',
+      storyTitle: '微小的善意，锋利的谎言，通往三种天亮',
+      pillar1Title: '第一夜的举动，会在第三夜回响',
+      pillar1Desc: '递出一杯热可可、替谁隐瞒行踪，或是多问了一句时间，都会改写最后对峙时的立场。',
+      pillar2Title: '在线索本里拼出谎言的破绽',
+      pillar2Desc: '随时翻看对话记录与未读线索，在陈警官合上卷宗前核对每位熟客的不在场证明。',
+      pillar3Title: '一晚通关，解锁三种截然不同的结局',
+      pillar3Desc: '完整三夜 WebGL 独立叙事切片，打开浏览器即可直接游玩，支持中英双语实时切换。',
+      closingTitle: '玻璃门的提示音刚刚响起，轮到你站上柜台了。',
+      closingLead: '无需下载客户端，也不用注册账号，点击即可在 itch.io 免费开玩。',
+      closingCta: '前往 itch.io 免费试玩',
+      footerCopy: '深夜便利店 Midnight Shift · 浏览器即开即玩的三夜叙事 RPG',
+      footerLink: '前往 itch.io 游戏主页',
     },
   };
 
   const SCENES = [
-    { start: 0.0, end: 0.21, fadeStart: 0.0, fadeEnd: 0.0, restP: 0.0 },
-    { start: 0.13, end: 0.43, fadeStart: 0.13, fadeEnd: 0.21, restP: 0.26 },
-    { start: 0.35, end: 0.67, fadeStart: 0.35, fadeEnd: 0.43, restP: 0.50 },
-    { start: 0.59, end: 0.89, fadeStart: 0.59, fadeEnd: 0.67, restP: 0.74 },
-    { start: 0.81, end: 1.01, fadeStart: 0.81, fadeEnd: 0.89, restP: 1.0 },
+    {
+      bg: 'assets/layers/s2-scene.webp',
+      mid: 'assets/layers/s2-mid.webp',
+      near: 'assets/layers/s2-near.webp',
+      en: {
+        speaker: 'Old Zhang',
+        time: '01:42 AM',
+        text: 'Old Zhang sets a steaming paper cup beside the scanner and eyes the rain outside. "You look half-frozen. Drink it yourself, or save it for whoever comes in next."',
+        choices: [
+          {
+            label: 'Leave the hot cocoa on the counter for the next customer',
+            outcome:
+              'He nods slowly. On Night Three, someone will remember the warmth waiting by the register.',
+          },
+          {
+            label: 'Thank him and drink it before the rush starts',
+            outcome:
+              'He watches you quietly and locks the back office early. Some secrets stay behind the counter.',
+          },
+        ],
+      },
+      zh: {
+        speaker: '老张',
+        time: '01:42 AM',
+        text: '老张把一杯冒着热气的可可放在扫码枪旁，目光扫过门外的大雨：“看你冷得够呛。自己喝了，或者留给下一个推门进来的人。”',
+        choices: [
+          {
+            label: '把热可可留在柜台上，等下一位避雨的客人',
+            outcome: '他缓慢地点了点头。到了第三夜，会有人提起这杯留在收银台边的温度。',
+          },
+          {
+            label: '道谢后自己喝下，趁客流还没来先暖暖身子',
+            outcome: '他默默看了你一眼，提前锁上了里间的门。有些秘密今晚不会轻易开口。',
+          },
+        ],
+      },
+    },
+    {
+      bg: 'assets/layers/s3-scene.webp',
+      mid: 'assets/layers/s3-mid.webp',
+      near: 'assets/layers/s3-near.webp',
+      en: {
+        speaker: 'Xiaoya',
+        time: '02:18 AM',
+        text: 'Rain drips from Xiaoya\'s sleeve onto the counter as she glances at the street. "The patrol car just passed the alley. You didn\'t see me come in at two, okay?"',
+        choices: [
+          {
+            label: 'Promise to keep quiet and hand her a dry towel',
+            outcome:
+              'She exhales and slips a folded receipt into your notebook. You gain a clue, and a dangerous secret.',
+          },
+          {
+            label: 'Ask why she is avoiding the patrol car',
+            outcome:
+              'Her expression freezes. She backs toward the sliding door before you can finish the question.',
+          },
+        ],
+      },
+      zh: {
+        speaker: '小雅',
+        time: '02:18 AM',
+        text: '雨水顺着小雅的袖口滴在台面上，她紧张地望向街口：“刚才巡逻车从巷口过去了。如果有人问起，就说两点钟没见过我，好吗？”',
+        choices: [
+          {
+            label: '点头答应替她隐瞒，并递上一张干纸巾',
+            outcome: '她松了口气，把一张折叠的小票悄悄塞进你的笔记本。你多了一条线索，也背上了一份隐瞒。',
+          },
+          {
+            label: '追问她到底在躲什么人',
+            outcome: '她的眼神瞬间冷了下来，不等你问完便转身退到了自动门边。',
+          },
+        ],
+      },
+    },
+    {
+      bg: 'assets/layers/s4-scene.webp',
+      mid: 'assets/layers/s4-mid.webp',
+      near: 'assets/layers/s4-near.webp',
+      en: {
+        speaker: 'Officer Chen',
+        time: '04:05 AM',
+        text: 'Officer Chen lays an open case folder across the checkout counter. "Dawn is twenty minutes away. Tell me honestly: who actually left the store at 2:15?"',
+        choices: [
+          {
+            label: 'Open your clue notebook and present the receipt log',
+            outcome:
+              'The timeline snaps into place. You unlock the path toward the hidden neighborhood truth.',
+          },
+          {
+            label: 'Say the storm knocked out your memory of the rush',
+            outcome:
+              'Chen closes the folder with a sigh. The shift ends quietly, leaving one question unanswered.',
+          },
+        ],
+      },
+      zh: {
+        speaker: '陈警官',
+        time: '04:05 AM',
+        text: '陈警官把摊开的卷宗按在收银台上：“还有二十分钟天亮。说实话，凌晨两点一刻离开便利店的究竟是谁？”',
+        choices: [
+          {
+            label: '翻开线索笔记本，拿出对得上时间的收银记录',
+            outcome: '混乱的时间线瞬间咬合，通往街区真相的隐藏分支就此打开。',
+          },
+          {
+            label: '称当时雨声太大、客人太多，记不清具体时间',
+            outcome: '陈警官叹了口气合上卷宗。天亮了，但真正的谜底被留在了雨夜里。',
+          },
+        ],
+      },
+    },
   ];
 
   const params = new URLSearchParams(window.location.search);
-  const isScreenshot = params.get('screenshot') === '1';
-  const forceReducedMotion =
-    params.get('reducedMotion') === '1' ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (forceReducedMotion) {
-    document.documentElement.classList.add('reduced-motion');
+  let currentLang = 'en';
+  if (params.get('lang') === 'zh') {
+    currentLang = 'zh';
+  } else if (params.get('lang') !== 'en' && (navigator.language || '').toLowerCase().startsWith('zh')) {
+    currentLang = 'zh';
   }
 
-  const loaderEl = document.getElementById('stage-loader');
-  const headerEl = document.getElementById('corner-header');
-  const sceneEls = Array.from(document.querySelectorAll('.scene'));
-  const sceneRecords = sceneEls.map((el, index) => ({
-    el,
-    cfg: SCENES[index],
-    index,
-    coverTitleEl: el.querySelector('.cover-title-wrap'),
-    copyEl: el.querySelector('.beat-copy'),
-    active: false,
-  }));
-  const itchLinkEl = document.getElementById('itch-launch-link');
+  let activeNight = 0;
+  let selectedChoice = null;
+  let typeTimerId = null;
+  let typeGeneration = 0;
+  let isAudioPlaying = false;
+  let bgmAudio = null;
+  let clickAudio = null;
+  let audioFadeTimer = null;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const headerEl = document.getElementById('site-header');
+  const audioToggleEl = document.getElementById('audio-toggle');
   const langToggleEl = document.getElementById('lang-toggle');
-  const scrollCueEl = document.getElementById('scroll-cue');
-  const chapterNavEl = document.getElementById('chapter-nav');
-  const chapterDotEls = Array.from(document.querySelectorAll('.chapter-dot'));
-
-  if (itchLinkEl) itchLinkEl.href = ITCH_URL;
-
-  let currentLang = params.get('lang') === 'zh' ? 'zh' : 'en';
-  let currentP = clamp01(parseFloat(params.get('p') ?? '0') || 0);
-  let targetP = currentP;
-  let headerVisible = null;
-  let scrollCueVisible = null;
-  let chapterNavVisible = null;
-  let activeChapter = -1;
-  let rafId = null;
-
-  function clamp01(v) {
-    return Math.max(0, Math.min(1, v));
-  }
+  const tabEls = Array.from(document.querySelectorAll('.night-tab'));
+  const stageBgEl = document.getElementById('stage-bg');
+  const stageMidEl = document.getElementById('stage-mid');
+  const stageNearEl = document.getElementById('stage-near');
+  const speakerEl = document.getElementById('dialogue-speaker');
+  const timeEl = document.getElementById('dialogue-time');
+  const textEl = document.getElementById('dialogue-text');
+  const choicesWrapEl = document.getElementById('dialogue-choices');
+  const choiceBtns = Array.from(document.querySelectorAll('.choice-btn'));
+  const outcomeWrapEl = document.getElementById('dialogue-outcome');
+  const outcomeTextEl = document.getElementById('outcome-text');
+  const resetChoiceBtn = document.getElementById('choice-reset');
 
   function applyLanguage(lang) {
     currentLang = lang;
     const dict = I18N[lang];
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = dict.pageTitle;
+
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (dict[key]) el.textContent = dict[key];
     });
-    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-aria');
-      if (dict[key]) el.setAttribute('aria-label', dict[key]);
-    });
-    if (scrollCueEl && dict.scrollCue) {
-      scrollCueEl.setAttribute('aria-label', dict.scrollCue);
-    }
+
     if (langToggleEl) {
       langToggleEl.textContent = lang === 'en' ? '中文' : 'EN';
     }
+
+    updateAudioButton();
+    renderScene();
   }
 
-  function setHeaderVisible(visible) {
-    if (!headerEl || visible === headerVisible) return;
-    headerVisible = visible;
-    if (visible) {
-      headerEl.classList.add('is-visible');
-      headerEl.removeAttribute('inert');
-      headerEl.setAttribute('aria-hidden', 'false');
-    } else {
-      headerEl.classList.remove('is-visible');
-      headerEl.setAttribute('inert', '');
-      headerEl.setAttribute('aria-hidden', 'true');
+  function updateAudioButton() {
+    if (!audioToggleEl) return;
+    const dict = I18N[currentLang];
+    audioToggleEl.textContent = isAudioPlaying ? dict.audioOn : dict.audioOff;
+    audioToggleEl.setAttribute('aria-pressed', isAudioPlaying ? 'true' : 'false');
+    audioToggleEl.classList.toggle('is-playing', isAudioPlaying);
+  }
+
+  function ensureAudioTracks() {
+    if (!bgmAudio) {
+      bgmAudio = new Audio('assets/audio/bgm.mp3');
+      bgmAudio.loop = true;
+      bgmAudio.volume = 0;
+    }
+    if (!clickAudio) {
+      clickAudio = new Audio('assets/audio/click.mp3');
+      clickAudio.volume = 0.45;
     }
   }
 
-  function setScrollCueVisible(visible) {
-    if (!scrollCueEl || visible === scrollCueVisible) return;
-    scrollCueVisible = visible;
-    if (visible) {
-      scrollCueEl.classList.remove('is-hidden');
-      scrollCueEl.removeAttribute('inert');
-      scrollCueEl.setAttribute('aria-hidden', 'false');
-    } else {
-      scrollCueEl.classList.add('is-hidden');
-      scrollCueEl.setAttribute('inert', '');
-      scrollCueEl.setAttribute('aria-hidden', 'true');
-    }
+  function playUiClick() {
+    if (!isAudioPlaying || !clickAudio) return;
+    clickAudio.currentTime = 0;
+    clickAudio.play().catch(() => {});
   }
 
-  function setChapterNavVisible(visible) {
-    if (!chapterNavEl || visible === chapterNavVisible) return;
-    chapterNavVisible = visible;
-    if (visible) {
-      chapterNavEl.classList.add('is-visible');
-      chapterNavEl.removeAttribute('inert');
-      chapterNavEl.setAttribute('aria-hidden', 'false');
-    } else {
-      chapterNavEl.classList.remove('is-visible');
-      chapterNavEl.setAttribute('inert', '');
-      chapterNavEl.setAttribute('aria-hidden', 'true');
+  function fadeAudio(targetBgm, durationMs, onDone) {
+    if (audioFadeTimer !== null) {
+      clearInterval(audioFadeTimer);
+      audioFadeTimer = null;
     }
-  }
+    const startBgm = bgmAudio ? bgmAudio.volume : 0;
+    const steps = Math.max(1, Math.round(durationMs / 25));
+    let step = 0;
 
-  function setActiveChapter(p) {
-    let nextChapter = 0;
-    if (p >= 0.85) nextChapter = 4;
-    else if (p >= 0.63) nextChapter = 3;
-    else if (p >= 0.39) nextChapter = 2;
-    else if (p >= 0.17) nextChapter = 1;
-
-    if (nextChapter === activeChapter) return;
-    activeChapter = nextChapter;
-
-    chapterDotEls.forEach((dot, idx) => {
-      if (idx === nextChapter) {
-        dot.classList.add('is-current');
-        dot.setAttribute('aria-current', 'step');
-      } else {
-        dot.classList.remove('is-current');
-        dot.removeAttribute('aria-current');
+    audioFadeTimer = setInterval(() => {
+      step += 1;
+      const t = Math.min(1, step / steps);
+      if (bgmAudio) bgmAudio.volume = startBgm + (targetBgm - startBgm) * t;
+      if (t >= 1) {
+        clearInterval(audioFadeTimer);
+        audioFadeTimer = null;
+        if (onDone) onDone();
       }
-    });
+    }, 25);
   }
 
-  function scrollToProgress(targetProgress) {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    window.scrollTo({
-      top: clamp01(targetProgress) * maxScroll,
-      behavior: forceReducedMotion ? 'auto' : 'smooth',
-    });
-  }
-
-  function renderAtProgress(p) {
-    setHeaderVisible(p > 0.03);
-    setScrollCueVisible(p <= 0.04);
-    setChapterNavVisible(p > 0.03);
-    setActiveChapter(p);
-
-    for (let i = 0; i < sceneRecords.length; i++) {
-      const rec = sceneRecords[i];
-      const { el: sceneEl, cfg, index, coverTitleEl, copyEl } = rec;
-      const active = p >= cfg.start && p <= cfg.end;
-
-      if (!active) {
-        if (rec.active) {
-          sceneEl.classList.remove('is-active');
-          sceneEl.style.opacity = '';
-          rec.active = false;
+  function toggleAudio() {
+    ensureAudioTracks();
+    if (!isAudioPlaying) {
+      isAudioPlaying = true;
+      updateAudioButton();
+      bgmAudio.play().catch(() => {});
+      fadeAudio(0.42, 350);
+    } else {
+      isAudioPlaying = false;
+      updateAudioButton();
+      fadeAudio(0, 220, () => {
+        if (!isAudioPlaying) {
+          bgmAudio?.pause();
         }
-        continue;
-      }
-
-      if (!rec.active) {
-        sceneEl.classList.add('is-active');
-        sceneEl.style.zIndex = String(10 + index);
-        rec.active = true;
-      }
-
-      // Smooth filmic crossfade (dissolve) on incoming scene
-      if (index > 0 && p < cfg.fadeEnd) {
-        const t = clamp01((p - cfg.fadeStart) / Math.max(0.001, cfg.fadeEnd - cfg.fadeStart));
-        const eased = t * t * (3 - 2 * t);
-        sceneEl.style.opacity = eased.toFixed(3);
-      } else {
-        sceneEl.style.opacity = '1';
-      }
-
-      if (coverTitleEl) {
-        const localP = clamp01((p - cfg.start) / Math.max(0.001, cfg.end - cfg.start));
-        coverTitleEl.style.opacity = String(clamp01(1 - localP * 1.9));
-      }
-
-      // Beat copy visibility during scene rest window (avoid text overlap across dissolves)
-      if (copyEl) {
-        let copyAlpha = 1;
-        if (index > 0 && p < cfg.fadeEnd) {
-          const fadeMid = (cfg.fadeStart + cfg.fadeEnd) * 0.5;
-          copyAlpha = clamp01((p - fadeMid) / Math.max(0.001, cfg.fadeEnd - fadeMid));
-        } else if (index < SCENES.length - 1) {
-          const nextCfg = SCENES[index + 1];
-          const nextFadeMid = (nextCfg.fadeStart + nextCfg.fadeEnd) * 0.5;
-          if (p > nextCfg.fadeStart) {
-            copyAlpha = clamp01((nextFadeMid - p) / Math.max(0.001, nextFadeMid - nextCfg.fadeStart));
-          }
-        }
-        copyEl.style.opacity = String(copyAlpha);
-      }
+      });
     }
   }
 
-  function readScrollProgress() {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    return clamp01(window.scrollY / maxScroll);
-  }
-
-  function scheduleTick() {
-    if (isScreenshot || rafId !== null) return;
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function setupScrollAndPointer() {
-    if (params.has('p')) {
-      const pVal = clamp01(parseFloat(params.get('p') || '0') || 0);
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      window.scrollTo(0, pVal * maxScroll);
-      currentP = pVal;
-      targetP = pVal;
-      renderAtProgress(currentP);
-    } else {
-      targetP = readScrollProgress();
-      currentP = targetP;
+  function typeDialogue(fullText) {
+    if (!textEl) return;
+    if (typeTimerId !== null) {
+      clearTimeout(typeTimerId);
+      typeTimerId = null;
     }
+    typeGeneration += 1;
+    const gen = typeGeneration;
 
-    if (isScreenshot) return;
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        targetP = readScrollProgress();
-        scheduleTick();
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      'resize',
-      () => {
-        targetP = readScrollProgress();
-        scheduleTick();
-      },
-      { passive: true }
-    );
-  }
-
-  function tick() {
-    rafId = null;
-
-    if (isScreenshot || forceReducedMotion) {
-      currentP = targetP;
-      renderAtProgress(currentP);
+    if (prefersReducedMotion) {
+      textEl.textContent = fullText;
       return;
     }
 
-    const dp = targetP - currentP;
-    const pSettled = Math.abs(dp) < 0.0001;
-    currentP = pSettled ? targetP : currentP + dp * 0.14;
+    textEl.textContent = '';
+    let idx = 0;
+    const step = () => {
+      if (gen !== typeGeneration) return;
+      idx += 2;
+      textEl.textContent = fullText.slice(0, idx);
+      if (idx < fullText.length) {
+        typeTimerId = setTimeout(step, 18);
+      } else {
+        typeTimerId = null;
+      }
+    };
+    step();
+  }
 
-    renderAtProgress(currentP);
+  function renderScene(animateDialogue = true) {
+    const scene = SCENES[activeNight];
+    const copy = scene[currentLang];
 
-    if (!pSettled) {
-      rafId = requestAnimationFrame(tick);
+    if (stageBgEl) stageBgEl.src = scene.bg;
+    if (stageMidEl) {
+      stageMidEl.src = scene.mid;
+      stageMidEl.classList.toggle('is-xiaoya', activeNight === 1);
+    }
+    if (stageNearEl) stageNearEl.src = scene.near;
+
+    if (speakerEl) speakerEl.textContent = copy.speaker;
+    if (timeEl) timeEl.textContent = copy.time;
+
+    if (animateDialogue) {
+      typeDialogue(copy.text);
+    } else if (textEl) {
+      textEl.textContent = copy.text;
+    }
+
+    choiceBtns.forEach((btn, idx) => {
+      if (copy.choices[idx]) {
+        btn.textContent = copy.choices[idx].label;
+      }
+    });
+
+    if (selectedChoice === null) {
+      if (choicesWrapEl) choicesWrapEl.hidden = false;
+      if (outcomeWrapEl) outcomeWrapEl.hidden = true;
+    } else {
+      const chosen = copy.choices[selectedChoice];
+      if (choicesWrapEl) choicesWrapEl.hidden = true;
+      if (outcomeTextEl && chosen) outcomeTextEl.textContent = chosen.outcome;
+      if (outcomeWrapEl) outcomeWrapEl.hidden = false;
     }
   }
 
-  function setupDialogs() {
-    const playDialog = document.getElementById('play-dialog');
-    const castDialog = document.getElementById('cast-dialog');
-    const studioDialog = document.getElementById('studio-dialog');
+  function selectNight(index) {
+    activeNight = index;
+    selectedChoice = null;
 
-    document.getElementById('open-play-top')?.addEventListener('click', () => playDialog?.showModal());
-    document.getElementById('open-play-finale')?.addEventListener('click', () => playDialog?.showModal());
-    document.getElementById('open-cast-top')?.addEventListener('click', () => castDialog?.showModal());
-    document.getElementById('open-cast-finale')?.addEventListener('click', () => castDialog?.showModal());
-    document.getElementById('open-studio-finale')?.addEventListener('click', () => studioDialog?.showModal());
-
-    document.getElementById('brand-home')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      scrollToProgress(0);
+    tabEls.forEach((tab, idx) => {
+      const isSelected = idx === index;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
     });
 
-    scrollCueEl?.addEventListener('click', () => {
-      scrollToProgress(SCENES[1].restP);
-    });
+    renderScene();
+  }
 
-    chapterDotEls.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        const idx = parseInt(dot.getAttribute('data-chapter') || '0', 10);
-        const targetScene = SCENES[idx];
-        if (targetScene) scrollToProgress(targetScene.restP);
-      });
-    });
+  function updateHeaderScroll() {
+    if (!headerEl) return;
+    headerEl.classList.toggle('is-scrolled', window.scrollY > 40);
+  }
+
+  function init() {
+    applyLanguage(currentLang);
+    updateHeaderScroll();
+
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
 
     langToggleEl?.addEventListener('click', () => {
       applyLanguage(currentLang === 'en' ? 'zh' : 'en');
     });
 
-    document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+    audioToggleEl?.addEventListener('click', toggleAudio);
+
+    tabEls.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        playUiClick();
+        selectNight(idx);
+      });
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (idx + 1) % tabEls.length;
+          selectNight(next);
+          tabEls[next].focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (idx - 1 + tabEls.length) % tabEls.length;
+          selectNight(prev);
+          tabEls[prev].focus();
+        }
+      });
+    });
+
+    choiceBtns.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
-        btn.closest('dialog')?.close();
+        playUiClick();
+        selectedChoice = idx;
+        renderScene(false);
       });
     });
 
-    document.querySelectorAll('dialog.modal-dialog').forEach((dlg) => {
-      dlg.addEventListener('click', (e) => {
-        if (e.target === dlg) dlg.close();
-      });
+    resetChoiceBtn?.addEventListener('click', () => {
+      playUiClick();
+      selectedChoice = null;
+      renderScene(false);
     });
   }
 
-  function collectQATextBoxes() {
-    const boxes = [];
-    const candidates = [
-      ...document.querySelectorAll('.scene.is-active .cover-title'),
-      ...document.querySelectorAll('.scene.is-active .cover-sub'),
-      ...document.querySelectorAll('.scene.is-active .beat-heading'),
-      ...document.querySelectorAll('.scene.is-active .beat-body'),
-      ...document.querySelectorAll('.scene.is-active .finale-actions button'),
-    ];
-    if (headerEl?.classList.contains('is-visible')) {
-      candidates.push(...headerEl.querySelectorAll('a, button'));
-    }
-
-    candidates.forEach((el) => {
-      const style = window.getComputedStyle(el);
-      if (style.visibility === 'hidden' || parseFloat(style.opacity) < 0.1) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.width < 4 || rect.height < 4) return;
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-
-      const label = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40);
-      boxes.push({
-        label,
-        color: style.color,
-        fontSize: parseFloat(style.fontSize),
-        fontWeight: style.fontWeight,
-        x0: Math.max(0, Math.round(rect.left)),
-        y0: Math.max(0, Math.round(rect.top)),
-        x1: Math.min(window.innerWidth, Math.round(rect.right)),
-        y1: Math.min(window.innerHeight, Math.round(rect.bottom)),
-      });
-    });
-
-    window.__QA_TEXT_BOXES__ = boxes;
-  }
-
-  function waitForBeatZeroImages() {
-    const imgs = Array.from(document.querySelectorAll('.scene[data-scene="0"] img'));
-    const waits = imgs.map(
-      (img) =>
-        new Promise((resolve) => {
-          if (img.complete && img.naturalWidth > 0) return resolve();
-          img.addEventListener('load', resolve, { once: true });
-          img.addEventListener('error', resolve, { once: true });
-        })
-    );
-    const timeout = new Promise((resolve) => setTimeout(resolve, 4500));
-    return Promise.race([Promise.all(waits), timeout]);
-  }
-
-  async function boot() {
-    applyLanguage(currentLang);
-    setupDialogs();
-    setupScrollAndPointer();
-    renderAtProgress(currentP);
-
-    if (isScreenshot) {
-      if (loaderEl) loaderEl.style.display = 'none';
-      const activeImgs = Array.from(document.querySelectorAll('.scene.is-active img'));
-      await Promise.all(
-        activeImgs.map(
-          (img) =>
-            new Promise((resolve) => {
-              if (img.complete && img.naturalWidth > 0) return resolve();
-              img.addEventListener('load', resolve, { once: true });
-              img.addEventListener('error', resolve, { once: true });
-            })
-        )
-      );
-      await document.fonts.ready;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          collectQATextBoxes();
-          document.body.id = 'screenshot-ready';
-        });
-      });
-    } else {
-      await waitForBeatZeroImages();
-      loaderEl?.classList.add('is-hidden');
-    }
-  }
-
-  boot();
+  init();
 })();
