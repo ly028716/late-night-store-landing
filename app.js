@@ -116,11 +116,11 @@
   };
 
   const SCENES = [
-    { start: 0.0, end: 0.20, wipeStart: 0.0, wipeEnd: 0.0, restP: 0.0 },
-    { start: 0.14, end: 0.42, wipeStart: 0.14, wipeEnd: 0.20, restP: 0.26 },
-    { start: 0.36, end: 0.66, wipeStart: 0.36, wipeEnd: 0.42, restP: 0.50 },
-    { start: 0.60, end: 0.88, wipeStart: 0.60, wipeEnd: 0.66, restP: 0.74 },
-    { start: 0.82, end: 1.01, wipeStart: 0.82, wipeEnd: 0.88, restP: 1.0 },
+    { start: 0.0, end: 0.21, fadeStart: 0.0, fadeEnd: 0.0, restP: 0.0 },
+    { start: 0.13, end: 0.43, fadeStart: 0.13, fadeEnd: 0.21, restP: 0.26 },
+    { start: 0.35, end: 0.67, fadeStart: 0.35, fadeEnd: 0.43, restP: 0.50 },
+    { start: 0.59, end: 0.89, fadeStart: 0.59, fadeEnd: 0.67, restP: 0.74 },
+    { start: 0.81, end: 1.01, fadeStart: 0.81, fadeEnd: 0.89, restP: 1.0 },
   ];
 
   const params = new URLSearchParams(window.location.search);
@@ -131,7 +131,6 @@
   if (forceReducedMotion) {
     document.documentElement.classList.add('reduced-motion');
   }
-  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
   const loaderEl = document.getElementById('stage-loader');
   const headerEl = document.getElementById('corner-header');
@@ -140,14 +139,7 @@
     el,
     cfg: SCENES[index],
     index,
-    layers: Array.from(el.querySelectorAll('[data-speed]')).map((layerEl) => ({
-      el: layerEl,
-      speed: parseFloat(layerEl.getAttribute('data-speed') || '1'),
-      px: parseFloat(layerEl.getAttribute('data-px') || '0'),
-      py: parseFloat(layerEl.getAttribute('data-py') || '0'),
-      baseScale: layerEl.classList.contains('z-scene') ? 1.06 : 1.02,
-      isCoverTitle: layerEl.classList.contains('cover-title-wrap'),
-    })),
+    coverTitleEl: el.querySelector('.cover-title-wrap'),
     copyEl: el.querySelector('.beat-copy'),
     active: false,
   }));
@@ -162,10 +154,6 @@
   let currentLang = params.get('lang') === 'zh' ? 'zh' : 'en';
   let currentP = clamp01(parseFloat(params.get('p') ?? '0') || 0);
   let targetP = currentP;
-  let pointerX = 0;
-  let pointerY = 0;
-  let smoothPointerX = 0;
-  let smoothPointerY = 0;
   let headerVisible = null;
   let scrollCueVisible = null;
   let chapterNavVisible = null;
@@ -272,17 +260,16 @@
     setScrollCueVisible(p <= 0.04);
     setChapterNavVisible(p > 0.03);
     setActiveChapter(p);
-    const motionScale = forceReducedMotion ? 0 : 1;
 
     for (let i = 0; i < sceneRecords.length; i++) {
       const rec = sceneRecords[i];
-      const { el: sceneEl, cfg, index, layers, copyEl } = rec;
+      const { el: sceneEl, cfg, index, coverTitleEl, copyEl } = rec;
       const active = p >= cfg.start && p <= cfg.end;
 
       if (!active) {
         if (rec.active) {
           sceneEl.classList.remove('is-active');
-          sceneEl.style.clipPath = '';
+          sceneEl.style.opacity = '';
           rec.active = false;
         }
         continue;
@@ -294,44 +281,32 @@
         rec.active = true;
       }
 
-      // Strict one-way wipe transition on incoming scene
-      if (index > 0 && p < cfg.wipeEnd) {
-        const t = clamp01((p - cfg.wipeStart) / Math.max(0.001, cfg.wipeEnd - cfg.wipeStart));
-        const rightInset = ((1 - t) * 100).toFixed(2);
-        sceneEl.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+      // Smooth filmic crossfade (dissolve) on incoming scene
+      if (index > 0 && p < cfg.fadeEnd) {
+        const t = clamp01((p - cfg.fadeStart) / Math.max(0.001, cfg.fadeEnd - cfg.fadeStart));
+        const eased = t * t * (3 - 2 * t);
+        sceneEl.style.opacity = eased.toFixed(3);
       } else {
-        sceneEl.style.clipPath = 'none';
+        sceneEl.style.opacity = '1';
       }
 
-      const localP = clamp01((p - cfg.start) / Math.max(0.001, cfg.end - cfg.start));
-
-      // Animate layers inside scene
-      for (let j = 0; j < layers.length; j++) {
-        const layer = layers[j];
-        const { el, speed, px, py, baseScale, isCoverTitle } = layer;
-
-        const zoomDelta = (localP - 0.5) * 0.05 * speed * motionScale;
-        const driftY = (localP - 0.5) * -28 * speed * motionScale;
-        const pointerOffsetX = smoothPointerX * px * motionScale;
-        const pointerOffsetY = smoothPointerY * py * motionScale;
-
-        if (isCoverTitle) {
-          const titleFade = clamp01(1 - localP * 1.9);
-          const titleShiftY = localP * -90 * motionScale;
-          el.style.opacity = String(titleFade);
-          el.style.transform = `translate3d(calc(-50% + ${pointerOffsetX.toFixed(1)}px), calc(-50% + ${(titleShiftY + pointerOffsetY).toFixed(1)}px), 0)`;
-        } else {
-          el.style.transform = `translate3d(${pointerOffsetX.toFixed(1)}px, ${(driftY + pointerOffsetY).toFixed(1)}px, 0) scale(${(baseScale + zoomDelta).toFixed(4)})`;
-        }
+      if (coverTitleEl) {
+        const localP = clamp01((p - cfg.start) / Math.max(0.001, cfg.end - cfg.start));
+        coverTitleEl.style.opacity = String(clamp01(1 - localP * 1.9));
       }
 
-      // Beat copy visibility during scene rest window
+      // Beat copy visibility during scene rest window (avoid text overlap across dissolves)
       if (copyEl) {
         let copyAlpha = 1;
-        if (index > 0 && p < cfg.wipeEnd) {
-          copyAlpha = clamp01((p - cfg.wipeStart) / Math.max(0.001, cfg.wipeEnd - cfg.wipeStart));
-        } else if (index < SCENES.length - 1 && p > cfg.end - 0.05) {
-          copyAlpha = clamp01((cfg.end - p) / 0.05);
+        if (index > 0 && p < cfg.fadeEnd) {
+          const fadeMid = (cfg.fadeStart + cfg.fadeEnd) * 0.5;
+          copyAlpha = clamp01((p - fadeMid) / Math.max(0.001, cfg.fadeEnd - fadeMid));
+        } else if (index < SCENES.length - 1) {
+          const nextCfg = SCENES[index + 1];
+          const nextFadeMid = (nextCfg.fadeStart + nextCfg.fadeEnd) * 0.5;
+          if (p > nextCfg.fadeStart) {
+            copyAlpha = clamp01((nextFadeMid - p) / Math.max(0.001, nextFadeMid - nextCfg.fadeStart));
+          }
         }
         copyEl.style.opacity = String(copyAlpha);
       }
@@ -380,18 +355,6 @@
       },
       { passive: true }
     );
-
-    if (!isCoarsePointer && !forceReducedMotion) {
-      window.addEventListener(
-        'pointermove',
-        (e) => {
-          pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-          pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-          scheduleTick();
-        },
-        { passive: true }
-      );
-    }
   }
 
   function tick() {
@@ -399,27 +362,17 @@
 
     if (isScreenshot || forceReducedMotion) {
       currentP = targetP;
-      smoothPointerX = 0;
-      smoothPointerY = 0;
       renderAtProgress(currentP);
       return;
     }
 
     const dp = targetP - currentP;
-    const dx = pointerX - smoothPointerX;
-    const dy = pointerY - smoothPointerY;
-
     const pSettled = Math.abs(dp) < 0.0001;
-    const xSettled = Math.abs(dx) < 0.001;
-    const ySettled = Math.abs(dy) < 0.001;
-
     currentP = pSettled ? targetP : currentP + dp * 0.14;
-    smoothPointerX = xSettled ? pointerX : smoothPointerX + dx * 0.1;
-    smoothPointerY = ySettled ? pointerY : smoothPointerY + dy * 0.1;
 
     renderAtProgress(currentP);
 
-    if (!pSettled || !xSettled || !ySettled) {
+    if (!pSettled) {
       rafId = requestAnimationFrame(tick);
     }
   }

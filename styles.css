@@ -212,8 +212,8 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: max(108vw, calc(108dvh * 16 / 9));
-  height: max(108dvh, calc(108vw * 9 / 16));
+  width: max(100vw, calc(100dvh * 16 / 9));
+  height: max(100dvh, calc(100vw * 9 / 16));
   transform: translate(-50%, -50%);
 }
 
