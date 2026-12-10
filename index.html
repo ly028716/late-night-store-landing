@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midnight Shift | Three-Night Narrative RPG</title>
+  <meta name="description" content="A three-night narrative RPG set inside a rainy East Asian corner convenience store. Play the WebGL vertical slice directly in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage-loader" class="stage-loader" aria-live="polite">
+    <div class="loader-inner">
+      <span class="loader-mark">MIDNIGHT SHIFT</span>
+      <span class="loader-bar"><span></span></span>
+    </div>
+  </div>
+
+  <header id="corner-header" class="corner-header" aria-hidden="true" inert>
+    <a href="#top" id="brand-home" class="brand-wordmark">MIDNIGHT SHIFT</a>
+    <div class="header-actions">
+      <button type="button" id="lang-toggle" class="btn-ghost" aria-label="Switch language">中文</button>
+      <button type="button" id="open-cast-top" class="btn-ghost" data-i18n="navCast">Characters</button>
+      <button type="button" id="open-play-top" class="btn-amber" data-i18n="navPlay">Play Web Demo</button>
+    </div>
+  </header>
+
+  <main id="stage" class="stage" aria-label="Midnight Shift interactive story showcase">
+    <div id="stage-frame" class="stage-frame">
+      <!-- Scene 1: Opening Cover -->
+      <section class="scene" data-scene="0" aria-label="Opening street view">
+        <img class="layer z-scene" data-speed="1.0" data-px="10" data-py="6" src="assets/layers/s1-scene.webp" alt="Rain-slicked midnight street with a glowing corner convenience store">
+        <div class="cover-title-wrap" data-speed="1.45" data-px="18" data-py="10">
+          <h1 class="cover-title" data-qa-cover="true">MIDNIGHT<br>SHIFT</h1>
+          <p class="cover-sub" data-i18n="coverSub">Three nights behind the corner counter</p>
+        </div>
+        <img class="layer z-near" data-speed="2.35" data-px="-24" data-py="-12" src="assets/layers/s1-near.webp" alt="Foreground wet foliage and street guardrail">
+      </section>
+
+      <!-- Scene 2: Night One - Old Zhang -->
+      <section class="scene" data-scene="1" aria-label="Night one checkout counter">
+        <img class="layer z-scene" data-speed="1.0" data-px="8" data-py="5" src="assets/layers/s2-scene.webp" alt="Warm convenience store interior looking out at midnight street">
+        <img class="layer z-mid" data-speed="1.65" data-px="-14" data-py="-7" src="assets/layers/s2-mid.webp" alt="Old Zhang wearing an apron behind the checkout counter">
+        <img class="layer z-near" data-speed="2.3" data-px="-22" data-py="-10" src="assets/layers/s2-near.webp" alt="Checkout counter surface and register foreground">
+        <div class="beat-copy copy-right" data-beat="1">
+          <h2 class="beat-heading" data-i18n="s2Title">A cup of cocoa before closing</h2>
+          <p class="beat-body" data-i18n="s2Body">Old Zhang runs the register with tired eyes and a careful memory. Whether you hand over the warm cocoa or keep it on the counter changes how the third night remembers you.</p>
+        </div>
+      </section>
+
+      <!-- Scene 3: Night Two - Xiaoya -->
+      <section class="scene" data-scene="2" aria-label="Night two rainy window">
+        <img class="layer z-scene" data-speed="1.0" data-px="8" data-py="5" src="assets/layers/s3-scene.webp" alt="Rain streaking down the convenience store glass doors">
+        <img class="layer z-mid" data-speed="1.65" data-px="14" data-py="-7" src="assets/layers/s3-mid.webp" alt="Xiaoya standing near the counter in the rain-lit store">
+        <img class="layer z-near" data-speed="2.3" data-px="-22" data-py="-10" src="assets/layers/s3-near.webp" alt="Foreground checkout counter surface">
+        <div class="beat-copy copy-left" data-beat="2">
+          <h2 class="beat-heading" data-i18n="s3Title">Rain against the glass, clues in the notebook</h2>
+          <p class="beat-body" data-i18n="s3Body">Review every conversation in the dialogue backlog and track unread items as regular customers step in from the storm. Small choices accumulate across three connected shifts.</p>
+        </div>
+      </section>
+
+      <!-- Scene 4: Night Three - Officer Chen -->
+      <section class="scene" data-scene="3" aria-label="Night three pre-dawn truth">
+        <img class="layer z-scene" data-speed="1.0" data-px="8" data-py="5" src="assets/layers/s4-scene.webp" alt="Pre-dawn mist outside the convenience store at four in the morning">
+        <img class="layer z-mid" data-speed="1.65" data-px="-14" data-py="-7" src="assets/layers/s4-mid.webp" alt="Officer Chen inside the store before dawn">
+        <img class="layer z-near" data-speed="2.3" data-px="-22" data-py="-10" src="assets/layers/s4-near.webp" alt="Countertop with paper cup of hot cocoa">
+        <div class="beat-copy copy-right" data-beat="3">
+          <h2 class="beat-heading" data-i18n="s4Title">Three endings waiting at four a.m.</h2>
+          <p class="beat-body" data-i18n="s4Body">Officer Chen arrives with an unfinished case file just before dawn. Connect the evidence you gathered across all three nights to unlock one of three distinct epilogues.</p>
+        </div>
+      </section>
+
+      <!-- Scene 5: Finale -->
+      <section class="scene" data-scene="4" aria-label="Step behind the counter finale">
+        <img class="layer z-scene" data-speed="1.0" data-px="8" data-py="5" src="assets/layers/s5-scene.webp" alt="Convenience store interior lit warmly against the rain outside">
+        <img class="layer z-near" data-speed="2.2" data-px="-20" data-py="-9" src="assets/layers/s5-near.webp" alt="Foreground checkout counter edge">
+        <div class="beat-copy copy-finale" data-beat="4">
+          <h2 class="beat-heading finale-heading" data-i18n="s5Title">Clock in for your first shift in the browser</h2>
+          <p class="beat-body" data-i18n="s5Body">Play the complete three-night WebGL vertical slice right away with bilingual English and Chinese support, clue tracking, and branching outcomes.</p>
+          <div class="finale-actions">
+            <button type="button" id="open-play-finale" class="btn-amber btn-lg" data-i18n="ctaPlay">Play Web Demo</button>
+            <button type="button" id="open-cast-finale" class="btn-outline btn-lg" data-i18n="ctaCast">Meet the Cast</button>
+            <button type="button" id="open-studio-finale" class="btn-ghost-link" data-i18n="ctaStudio">About This Landing Page</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="scroll-spacer" class="scroll-spacer" aria-hidden="true"></div>
+
+  <!-- Play Web Demo Dialog -->
+  <dialog id="play-dialog" class="modal-dialog" aria-labelledby="play-dialog-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="play-dialog-title" data-i18n="playModalTitle">Play Midnight Shift (WebGL)</h3>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <p class="modal-lead" data-i18n="playModalLead">Built in Unity WebGL as a focused three-night narrative vertical slice. Runs directly in desktop and mobile browsers with zero backend setup.</p>
+      <ul class="modal-facts">
+        <li data-i18n="playFact1">Three connected nights with three unlockable endings</li>
+        <li data-i18n="playFact2">Dialogue backlog, clue notebook, and bilingual EN / 中文 switch</li>
+        <li data-i18n="playFact3">Build: WebPlaytest v0.1.4 (Unity WebGL)</li>
+      </ul>
+      <div class="modal-actions">
+        <a id="itch-launch-link" class="btn-amber" href="https://itch.io" target="_blank" rel="noopener noreferrer" data-i18n="playLaunchBtn">Open on itch.io</a>
+        <button type="button" class="btn-outline" data-close-dialog data-i18n="closeBtn">Back to Preview</button>
+      </div>
+      <p class="modal-note" data-i18n="playModalNote">Update ITCH_URL in app.js once your itch.io game page is published.</p>
+    </div>
+  </dialog>
+
+  <!-- Characters & Cast Dialog -->
+  <dialog id="cast-dialog" class="modal-dialog modal-wide" aria-labelledby="cast-dialog-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="cast-dialog-title" data-i18n="castModalTitle">Late-Night Regulars</h3>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <p class="modal-lead" data-i18n="castModalLead">Every visitor brings an unfinished story through the sliding glass doors.</p>
+      <div class="cast-grid">
+        <article class="cast-item">
+          <img src="assets/cast/laozhang.webp" alt="Old Zhang portrait" loading="lazy">
+          <div>
+            <h4 data-i18n="castLaozhangName">Old Zhang</h4>
+            <p data-i18n="castLaozhangDesc">Veteran shopkeeper who notices every missing item on the shelf and keeps hot cocoa ready for cold shifts.</p>
+          </div>
+        </article>
+        <article class="cast-item">
+          <img src="assets/cast/xiaoya.webp" alt="Xiaoya portrait" loading="lazy">
+          <div>
+            <h4 data-i18n="castXiaoyaName">Xiaoya</h4>
+            <p data-i18n="castXiaoyaDesc">A frequent midnight visitor carrying unspoken worries and a key clue to the second night.</p>
+          </div>
+        </article>
+        <article class="cast-item">
+          <img src="assets/cast/chen.webp" alt="Officer Chen portrait" loading="lazy">
+          <div>
+            <h4 data-i18n="castChenName">Officer Chen</h4>
+            <p data-i18n="castChenDesc">Night patrol officer piecing together the truth behind the neighborhood case before dawn.</p>
+          </div>
+        </article>
+        <article class="cast-item">
+          <img src="assets/cast/student.webp" alt="Night Student portrait" loading="lazy">
+          <div>
+            <h4 data-i18n="castStudentName">The Cram Student</h4>
+            <p data-i18n="castStudentDesc">Stops by for late coffee and tests your empathy during busy midnight hours.</p>
+          </div>
+        </article>
+        <article class="cast-item">
+          <img src="assets/cast/drunk.webp" alt="Tired Salaryman portrait" loading="lazy">
+          <div>
+            <h4 data-i18n="castDrunkName">The Late Commuter</h4>
+            <p data-i18n="castDrunkDesc">A weary regular whose small talk hides details worth checking in your clue notebook.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Landing Page / Custom Service Dialog -->
+  <dialog id="studio-dialog" class="modal-dialog" aria-labelledby="studio-dialog-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="studio-dialog-title" data-i18n="studioModalTitle">2.5D Parallax Game Landing Page</h3>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <p class="modal-lead" data-i18n="studioModalLead">This microsite separates scene backgrounds, character cutouts, and foreground counters into depth planes driven by scroll and pointer motion, exported as a zero-build static bundle.</p>
+      <ul class="modal-facts">
+        <li data-i18n="studioFact1">Pure HTML, CSS, and vanilla JS with WebP depth layers</li>
+        <li data-i18n="studioFact2">Verified with multi-viewport Playwright pixel-contrast QA</li>
+        <li data-i18n="studioFact3">Ready for instant deployment on Vercel or Cloudflare Pages</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn-amber" data-close-dialog data-i18n="closeBtn">Back to Preview</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+work/
+qa-captures/
+node_modules/
+.DS_Store
+.env
