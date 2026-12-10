@@ -486,6 +486,138 @@ body {
   color: var(--ink-muted);
 }
 
+/* Opening scroll cue */
+.scroll-cue {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1.15rem, 3.2dvh, 2.2rem);
+  z-index: 35;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 1rem;
+  border: 1px solid rgba(244, 239, 230, 0.28);
+  border-radius: 999px;
+  background: rgba(11, 16, 24, 0.72);
+  color: var(--ink-light);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.35s ease, visibility 0.35s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.scroll-cue:hover {
+  background: rgba(20, 28, 42, 0.88);
+  border-color: rgba(245, 184, 76, 0.65);
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scroll-cue-arrow {
+  color: var(--amber);
+  font-size: 0.95rem;
+  line-height: 1;
+  animation: cueBob 1.6s ease-in-out infinite;
+}
+
+@keyframes cueBob {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(3px); }
+}
+
+/* Chapter progress navigation */
+.chapter-nav {
+  position: fixed;
+  right: clamp(0.85rem, 2.2vw, 1.75rem);
+  top: 50%;
+  z-index: 38;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.32rem;
+  border-radius: 999px;
+  background: rgba(11, 16, 24, 0.58);
+  border: 1px solid rgba(244, 239, 230, 0.16);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.chapter-nav.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.chapter-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.chapter-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.42);
+  transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease;
+}
+
+.chapter-dot:hover::before,
+.chapter-dot:focus-visible::before {
+  background: var(--ink-light);
+}
+
+.chapter-dot.is-current::before {
+  height: 20px;
+  background: var(--amber);
+}
+
+.chapter-label {
+  position: absolute;
+  right: calc(100% + 0.65rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 230, 0.22);
+  background: rgba(11, 16, 24, 0.88);
+  color: var(--ink-light);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.chapter-dot:hover .chapter-label,
+.chapter-dot:focus-visible .chapter-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
 /* Mobile / narrow screens */
 @media (max-width: 820px) {
   .corner-header {
@@ -526,12 +658,75 @@ body {
     top: 18%;
     width: calc(100vw - 2rem);
   }
+
+  .chapter-nav {
+    bottom: 0.9rem;
+    left: 50%;
+    right: auto;
+    top: auto;
+    transform: translateX(-50%);
+    flex-direction: row;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .chapter-dot.is-current::before {
+    width: 20px;
+    height: 7px;
+  }
+
+  .chapter-label {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stage-loader,
   .corner-header,
-  .btn-amber {
+  .btn-ghost,
+  .btn-amber,
+  .scroll-cue,
+  .chapter-nav,
+  .chapter-dot,
+  .chapter-dot::before,
+  .chapter-label {
     transition: none;
   }
+
+  .btn-amber:hover {
+    transform: none;
+  }
+
+  .loader-bar span,
+  .scroll-cue-arrow {
+    animation: none;
+  }
+
+  .loader-bar span {
+    width: 100%;
+  }
+}
+
+html.reduced-motion .stage-loader,
+html.reduced-motion .corner-header,
+html.reduced-motion .btn-ghost,
+html.reduced-motion .btn-amber,
+html.reduced-motion .scroll-cue,
+html.reduced-motion .chapter-nav,
+html.reduced-motion .chapter-dot,
+html.reduced-motion .chapter-dot::before,
+html.reduced-motion .chapter-label {
+  transition: none;
+}
+
+html.reduced-motion .btn-amber:hover {
+  transform: none;
+}
+
+html.reduced-motion .loader-bar span,
+html.reduced-motion .scroll-cue-arrow {
+  animation: none;
+}
+
+html.reduced-motion .loader-bar span {
+  width: 100%;
 }

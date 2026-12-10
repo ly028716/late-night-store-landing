@@ -1,5 +1,5 @@
 (() => {
-  const ITCH_URL = 'https://itch.io';
+  const ITCH_URL = 'https://yunfeiliu1986.itch.io/late-night-convenience-store';
 
   const I18N = {
     en: {
@@ -29,7 +29,6 @@
       playFact3: 'Build: WebPlaytest v0.1.4 (Unity WebGL)',
       playLaunchBtn: 'Open on itch.io',
       closeBtn: 'Back to Preview',
-      playModalNote: 'Update ITCH_URL in app.js once your itch.io game page is published.',
       castModalTitle: 'Late-Night Regulars',
       castModalLead: 'Every visitor brings an unfinished story through the sliding glass doors.',
       castLaozhangName: 'Old Zhang',
@@ -53,6 +52,13 @@
       studioFact1: 'Pure HTML, CSS, and vanilla JS with WebP depth layers',
       studioFact2: 'Verified with multi-viewport Playwright pixel-contrast QA',
       studioFact3: 'Ready for instant deployment on Vercel or Cloudflare Pages',
+      scrollCue: 'Scroll to begin',
+      chapterNavLabel: 'Story chapters',
+      ch0: 'Opening',
+      ch1: 'Night One',
+      ch2: 'Night Two',
+      ch3: 'Night Three',
+      ch4: 'Play Demo',
     },
     zh: {
       navCast: '登场角色',
@@ -81,7 +87,6 @@
       playFact3: '当前构建版本：WebPlaytest v0.1.4',
       playLaunchBtn: '前往 itch.io 试玩',
       closeBtn: '返回页面',
-      playModalNote: '正式发布到 itch.io 后，在 app.js 顶部替换 ITCH_URL 即可直达。',
       castModalTitle: '深夜推门而入的人',
       castModalLead: '玻璃门叮咚作响，每个人都在雨夜里带着未说完的故事。',
       castLaozhangName: '老张',
@@ -100,15 +105,22 @@
       studioFact1: '纯原生 HTML / CSS / JS 与轻量 WebP 分层素材',
       studioFact2: '通过多视口 Playwright 像素级对比度自动化自测',
       studioFact3: '可直接一键部署至 Vercel 或 Cloudflare Pages',
+      scrollCue: '向下滚动开始值班',
+      chapterNavLabel: '剧情章节导航',
+      ch0: '序幕',
+      ch1: '第一夜',
+      ch2: '第二夜',
+      ch3: '第三夜',
+      ch4: '开始试玩',
     },
   };
 
   const SCENES = [
-    { start: 0.0, end: 0.20, wipeStart: 0.0, wipeEnd: 0.0 },
-    { start: 0.14, end: 0.42, wipeStart: 0.14, wipeEnd: 0.20 },
-    { start: 0.36, end: 0.66, wipeStart: 0.36, wipeEnd: 0.42 },
-    { start: 0.60, end: 0.88, wipeStart: 0.60, wipeEnd: 0.66 },
-    { start: 0.82, end: 1.01, wipeStart: 0.82, wipeEnd: 0.88 },
+    { start: 0.0, end: 0.20, wipeStart: 0.0, wipeEnd: 0.0, restP: 0.0 },
+    { start: 0.14, end: 0.42, wipeStart: 0.14, wipeEnd: 0.20, restP: 0.26 },
+    { start: 0.36, end: 0.66, wipeStart: 0.36, wipeEnd: 0.42, restP: 0.50 },
+    { start: 0.60, end: 0.88, wipeStart: 0.60, wipeEnd: 0.66, restP: 0.74 },
+    { start: 0.82, end: 1.01, wipeStart: 0.82, wipeEnd: 0.88, restP: 1.0 },
   ];
 
   const params = new URLSearchParams(window.location.search);
@@ -116,13 +128,34 @@
   const forceReducedMotion =
     params.get('reducedMotion') === '1' ||
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (forceReducedMotion) {
+    document.documentElement.classList.add('reduced-motion');
+  }
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
   const loaderEl = document.getElementById('stage-loader');
   const headerEl = document.getElementById('corner-header');
   const sceneEls = Array.from(document.querySelectorAll('.scene'));
+  const sceneRecords = sceneEls.map((el, index) => ({
+    el,
+    cfg: SCENES[index],
+    index,
+    layers: Array.from(el.querySelectorAll('[data-speed]')).map((layerEl) => ({
+      el: layerEl,
+      speed: parseFloat(layerEl.getAttribute('data-speed') || '1'),
+      px: parseFloat(layerEl.getAttribute('data-px') || '0'),
+      py: parseFloat(layerEl.getAttribute('data-py') || '0'),
+      baseScale: layerEl.classList.contains('z-scene') ? 1.06 : 1.02,
+      isCoverTitle: layerEl.classList.contains('cover-title-wrap'),
+    })),
+    copyEl: el.querySelector('.beat-copy'),
+    active: false,
+  }));
   const itchLinkEl = document.getElementById('itch-launch-link');
   const langToggleEl = document.getElementById('lang-toggle');
+  const scrollCueEl = document.getElementById('scroll-cue');
+  const chapterNavEl = document.getElementById('chapter-nav');
+  const chapterDotEls = Array.from(document.querySelectorAll('.chapter-dot'));
 
   if (itchLinkEl) itchLinkEl.href = ITCH_URL;
 
@@ -133,6 +166,11 @@
   let pointerY = 0;
   let smoothPointerX = 0;
   let smoothPointerY = 0;
+  let headerVisible = null;
+  let scrollCueVisible = null;
+  let chapterNavVisible = null;
+  let activeChapter = -1;
+  let rafId = null;
 
   function clamp01(v) {
     return Math.max(0, Math.min(1, v));
@@ -146,13 +184,21 @@
       const key = el.getAttribute('data-i18n');
       if (dict[key]) el.textContent = dict[key];
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (dict[key]) el.setAttribute('aria-label', dict[key]);
+    });
+    if (scrollCueEl && dict.scrollCue) {
+      scrollCueEl.setAttribute('aria-label', dict.scrollCue);
+    }
     if (langToggleEl) {
       langToggleEl.textContent = lang === 'en' ? '中文' : 'EN';
     }
   }
 
   function setHeaderVisible(visible) {
-    if (!headerEl) return;
+    if (!headerEl || visible === headerVisible) return;
+    headerVisible = visible;
     if (visible) {
       headerEl.classList.add('is-visible');
       headerEl.removeAttribute('inert');
@@ -164,21 +210,89 @@
     }
   }
 
+  function setScrollCueVisible(visible) {
+    if (!scrollCueEl || visible === scrollCueVisible) return;
+    scrollCueVisible = visible;
+    if (visible) {
+      scrollCueEl.classList.remove('is-hidden');
+      scrollCueEl.removeAttribute('inert');
+      scrollCueEl.setAttribute('aria-hidden', 'false');
+    } else {
+      scrollCueEl.classList.add('is-hidden');
+      scrollCueEl.setAttribute('inert', '');
+      scrollCueEl.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function setChapterNavVisible(visible) {
+    if (!chapterNavEl || visible === chapterNavVisible) return;
+    chapterNavVisible = visible;
+    if (visible) {
+      chapterNavEl.classList.add('is-visible');
+      chapterNavEl.removeAttribute('inert');
+      chapterNavEl.setAttribute('aria-hidden', 'false');
+    } else {
+      chapterNavEl.classList.remove('is-visible');
+      chapterNavEl.setAttribute('inert', '');
+      chapterNavEl.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function setActiveChapter(p) {
+    let nextChapter = 0;
+    if (p >= 0.85) nextChapter = 4;
+    else if (p >= 0.63) nextChapter = 3;
+    else if (p >= 0.39) nextChapter = 2;
+    else if (p >= 0.17) nextChapter = 1;
+
+    if (nextChapter === activeChapter) return;
+    activeChapter = nextChapter;
+
+    chapterDotEls.forEach((dot, idx) => {
+      if (idx === nextChapter) {
+        dot.classList.add('is-current');
+        dot.setAttribute('aria-current', 'step');
+      } else {
+        dot.classList.remove('is-current');
+        dot.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function scrollToProgress(targetProgress) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({
+      top: clamp01(targetProgress) * maxScroll,
+      behavior: forceReducedMotion ? 'auto' : 'smooth',
+    });
+  }
+
   function renderAtProgress(p) {
     setHeaderVisible(p > 0.03);
+    setScrollCueVisible(p <= 0.04);
+    setChapterNavVisible(p > 0.03);
+    setActiveChapter(p);
+    const motionScale = forceReducedMotion ? 0 : 1;
 
-    sceneEls.forEach((sceneEl, index) => {
-      const cfg = SCENES[index];
+    for (let i = 0; i < sceneRecords.length; i++) {
+      const rec = sceneRecords[i];
+      const { el: sceneEl, cfg, index, layers, copyEl } = rec;
       const active = p >= cfg.start && p <= cfg.end;
 
       if (!active) {
-        sceneEl.classList.remove('is-active');
-        sceneEl.style.clipPath = '';
-        return;
+        if (rec.active) {
+          sceneEl.classList.remove('is-active');
+          sceneEl.style.clipPath = '';
+          rec.active = false;
+        }
+        continue;
       }
 
-      sceneEl.classList.add('is-active');
-      sceneEl.style.zIndex = String(10 + index);
+      if (!rec.active) {
+        sceneEl.classList.add('is-active');
+        sceneEl.style.zIndex = String(10 + index);
+        rec.active = true;
+      }
 
       // Strict one-way wipe transition on incoming scene
       if (index > 0 && p < cfg.wipeEnd) {
@@ -190,33 +304,28 @@
       }
 
       const localP = clamp01((p - cfg.start) / Math.max(0.001, cfg.end - cfg.start));
-      const motionScale = forceReducedMotion ? 0 : 1;
 
       // Animate layers inside scene
-      const layers = sceneEl.querySelectorAll('[data-speed]');
-      layers.forEach((layer) => {
-        const speed = parseFloat(layer.getAttribute('data-speed') || '1');
-        const px = parseFloat(layer.getAttribute('data-px') || '0');
-        const py = parseFloat(layer.getAttribute('data-py') || '0');
+      for (let j = 0; j < layers.length; j++) {
+        const layer = layers[j];
+        const { el, speed, px, py, baseScale, isCoverTitle } = layer;
 
-        const baseScale = layer.classList.contains('z-scene') ? 1.06 : 1.02;
         const zoomDelta = (localP - 0.5) * 0.05 * speed * motionScale;
         const driftY = (localP - 0.5) * -28 * speed * motionScale;
         const pointerOffsetX = smoothPointerX * px * motionScale;
         const pointerOffsetY = smoothPointerY * py * motionScale;
 
-        if (layer.classList.contains('cover-title-wrap')) {
+        if (isCoverTitle) {
           const titleFade = clamp01(1 - localP * 1.9);
           const titleShiftY = localP * -90 * motionScale;
-          layer.style.opacity = String(titleFade);
-          layer.style.transform = `translate3d(calc(-50% + ${pointerOffsetX.toFixed(1)}px), calc(-50% + ${(titleShiftY + pointerOffsetY).toFixed(1)}px), 0)`;
+          el.style.opacity = String(titleFade);
+          el.style.transform = `translate3d(calc(-50% + ${pointerOffsetX.toFixed(1)}px), calc(-50% + ${(titleShiftY + pointerOffsetY).toFixed(1)}px), 0)`;
         } else {
-          layer.style.transform = `translate3d(${pointerOffsetX.toFixed(1)}px, ${(driftY + pointerOffsetY).toFixed(1)}px, 0) scale(${(baseScale + zoomDelta).toFixed(4)})`;
+          el.style.transform = `translate3d(${pointerOffsetX.toFixed(1)}px, ${(driftY + pointerOffsetY).toFixed(1)}px, 0) scale(${(baseScale + zoomDelta).toFixed(4)})`;
         }
-      });
+      }
 
       // Beat copy visibility during scene rest window
-      const copyEl = sceneEl.querySelector('.beat-copy');
       if (copyEl) {
         let copyAlpha = 1;
         if (index > 0 && p < cfg.wipeEnd) {
@@ -226,12 +335,17 @@
         }
         copyEl.style.opacity = String(copyAlpha);
       }
-    });
+    }
   }
 
   function readScrollProgress() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     return clamp01(window.scrollY / maxScroll);
+  }
+
+  function scheduleTick() {
+    if (isScreenshot || rafId !== null) return;
+    rafId = requestAnimationFrame(tick);
   }
 
   function setupScrollAndPointer() {
@@ -242,13 +356,27 @@
       currentP = pVal;
       targetP = pVal;
       renderAtProgress(currentP);
-      return;
+    } else {
+      targetP = readScrollProgress();
+      currentP = targetP;
     }
+
+    if (isScreenshot) return;
 
     window.addEventListener(
       'scroll',
       () => {
         targetP = readScrollProgress();
+        scheduleTick();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'resize',
+      () => {
+        targetP = readScrollProgress();
+        scheduleTick();
       },
       { passive: true }
     );
@@ -259,6 +387,7 @@
         (e) => {
           pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
           pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+          scheduleTick();
         },
         { passive: true }
       );
@@ -266,17 +395,33 @@
   }
 
   function tick() {
+    rafId = null;
+
     if (isScreenshot || forceReducedMotion) {
       currentP = targetP;
       smoothPointerX = 0;
       smoothPointerY = 0;
-    } else {
-      currentP += (targetP - currentP) * 0.14;
-      smoothPointerX += (pointerX - smoothPointerX) * 0.1;
-      smoothPointerY += (pointerY - smoothPointerY) * 0.1;
+      renderAtProgress(currentP);
+      return;
     }
+
+    const dp = targetP - currentP;
+    const dx = pointerX - smoothPointerX;
+    const dy = pointerY - smoothPointerY;
+
+    const pSettled = Math.abs(dp) < 0.0001;
+    const xSettled = Math.abs(dx) < 0.001;
+    const ySettled = Math.abs(dy) < 0.001;
+
+    currentP = pSettled ? targetP : currentP + dp * 0.14;
+    smoothPointerX = xSettled ? pointerX : smoothPointerX + dx * 0.1;
+    smoothPointerY = ySettled ? pointerY : smoothPointerY + dy * 0.1;
+
     renderAtProgress(currentP);
-    requestAnimationFrame(tick);
+
+    if (!pSettled || !xSettled || !ySettled) {
+      rafId = requestAnimationFrame(tick);
+    }
   }
 
   function setupDialogs() {
@@ -292,7 +437,19 @@
 
     document.getElementById('brand-home')?.addEventListener('click', (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: forceReducedMotion ? 'auto' : 'smooth' });
+      scrollToProgress(0);
+    });
+
+    scrollCueEl?.addEventListener('click', () => {
+      scrollToProgress(SCENES[1].restP);
+    });
+
+    chapterDotEls.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-chapter') || '0', 10);
+        const targetScene = SCENES[idx];
+        if (targetScene) scrollToProgress(targetScene.restP);
+      });
     });
 
     langToggleEl?.addEventListener('click', () => {
@@ -391,7 +548,6 @@
     } else {
       await waitForBeatZeroImages();
       loaderEl?.classList.add('is-hidden');
-      requestAnimationFrame(tick);
     }
   }
 

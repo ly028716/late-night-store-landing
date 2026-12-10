@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Midnight Shift | Three-Night Narrative RPG</title>
   <meta name="description" content="A three-night narrative RPG set inside a rainy East Asian corner convenience store. Play the WebGL vertical slice directly in your browser.">
+  <meta name="theme-color" content="#0b1018">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Midnight Shift">
+  <meta property="og:title" content="Midnight Shift | Three-Night Narrative RPG">
+  <meta property="og:description" content="A three-night narrative RPG set inside a rainy East Asian corner convenience store. Play the WebGL vertical slice directly in your browser.">
+  <meta property="og:image" content="assets/layers/s1-scene.webp">
+  <meta property="og:image:alt" content="Rain-slicked midnight street with a glowing corner convenience store">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Midnight Shift | Three-Night Narrative RPG">
+  <meta name="twitter:description" content="A three-night narrative RPG set inside a rainy East Asian corner convenience store. Play the WebGL vertical slice directly in your browser.">
+  <meta name="twitter:image" content="assets/layers/s1-scene.webp">
+  <meta name="twitter:image:alt" content="Rain-slicked midnight street with a glowing corner convenience store">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,6 +41,29 @@
       <button type="button" id="open-play-top" class="btn-amber" data-i18n="navPlay">Play Web Demo</button>
     </div>
   </header>
+
+  <button type="button" id="scroll-cue" class="scroll-cue" aria-label="Scroll to begin">
+    <span class="scroll-cue-text" data-i18n="scrollCue">Scroll to begin</span>
+    <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+  </button>
+
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Story chapters" data-i18n-aria="chapterNavLabel" aria-hidden="true" inert>
+    <button type="button" class="chapter-dot" data-chapter="0" data-i18n-aria="ch0" aria-label="Opening">
+      <span class="chapter-label" data-i18n="ch0">Opening</span>
+    </button>
+    <button type="button" class="chapter-dot" data-chapter="1" data-i18n-aria="ch1" aria-label="Night One">
+      <span class="chapter-label" data-i18n="ch1">Night One</span>
+    </button>
+    <button type="button" class="chapter-dot" data-chapter="2" data-i18n-aria="ch2" aria-label="Night Two">
+      <span class="chapter-label" data-i18n="ch2">Night Two</span>
+    </button>
+    <button type="button" class="chapter-dot" data-chapter="3" data-i18n-aria="ch3" aria-label="Night Three">
+      <span class="chapter-label" data-i18n="ch3">Night Three</span>
+    </button>
+    <button type="button" class="chapter-dot" data-chapter="4" data-i18n-aria="ch4" aria-label="Play Demo">
+      <span class="chapter-label" data-i18n="ch4">Play Demo</span>
+    </button>
+  </nav>
 
   <main id="stage" class="stage" aria-label="Midnight Shift interactive story showcase">
     <div id="stage-frame" class="stage-frame">
@@ -105,10 +143,9 @@
         <li data-i18n="playFact3">Build: WebPlaytest v0.1.4 (Unity WebGL)</li>
       </ul>
       <div class="modal-actions">
-        <a id="itch-launch-link" class="btn-amber" href="https://itch.io" target="_blank" rel="noopener noreferrer" data-i18n="playLaunchBtn">Open on itch.io</a>
+        <a id="itch-launch-link" class="btn-amber" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="playLaunchBtn">Open on itch.io</a>
         <button type="button" class="btn-outline" data-close-dialog data-i18n="closeBtn">Back to Preview</button>
       </div>
-      <p class="modal-note" data-i18n="playModalNote">Update ITCH_URL in app.js once your itch.io game page is published.</p>
     </div>
   </dialog>
 
