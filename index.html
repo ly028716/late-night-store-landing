@@ -1,50 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Midnight Shift | Three-Night Narrative RPG</title>
-  <meta name="description" content="Rain outside, secrets at the register. Tend a quiet corner store for three nights and uncover the truth before 4:00 a.m. Play free in your browser.">
+  <title>深夜便利店 | 三夜叙事向角色扮演游戏</title>
+  <meta name="description" content="夜深了。便利店的灯，仍为夜归人亮着。倾听深夜来客的故事，在有限的同理心中守护温暖，拼凑十年前后街站的秘密。">
   <meta name="theme-color" content="#080d14">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Midnight Shift">
-  <meta property="og:title" content="Midnight Shift | Three-Night Narrative RPG">
-  <meta property="og:description" content="Rain outside, secrets at the register. Tend a quiet corner store for three nights and uncover the truth before 4:00 a.m. Play free in your browser.">
+  <meta property="og:site_name" content="深夜便利店 Late Night Store">
+  <meta property="og:title" content="深夜便利店 | 三夜叙事向角色扮演游戏">
+  <meta property="og:description" content="夜深了。便利店的灯，仍为夜归人亮着。在凌晨的街角守住一盏暖灯，于三夜值守中拼凑十年前后街站的秘密。">
   <meta property="og:image" content="assets/layers/s1-scene.webp">
-  <meta property="og:image:alt" content="Rain-slicked midnight street with a glowing corner convenience store">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image:alt" content="深夜街角亮着暖黄灯光的便利店">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Midnight Shift | Three-Night Narrative RPG">
-  <meta name="twitter:description" content="Rain outside, secrets at the register. Tend a quiet corner store for three nights and uncover the truth before 4:00 a.m. Play free in your browser.">
+  <meta name="twitter:title" content="深夜便利店 | Three-Night Narrative RPG">
+  <meta name="twitter:description" content="The night is deep. The store's lights are still on for those returning late. Tend a quiet corner store across three nights.">
   <meta name="twitter:image" content="assets/layers/s1-scene.webp">
   <meta name="twitter:image:alt" content="Rain-slicked midnight street with a glowing corner convenience store">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header id="site-header" class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand-wordmark" data-i18n="brandName">Midnight Shift</a>
+      <a href="#top" class="brand-wordmark" data-i18n="brandName">深夜便利店</a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a href="#scene-stage" class="nav-link" data-i18n="navScenes">Scenes</a>
-        <a href="#cast" class="nav-link" data-i18n="navCast">Regulars</a>
-        <a href="#story" class="nav-link" data-i18n="navStory">Three Nights</a>
+        <a href="#scene-stage" class="nav-link" data-i18n="navScenes">三夜试玩切片</a>
+        <a href="#cast" class="nav-link" data-i18n="navCast">深夜来客</a>
+        <a href="#story" class="nav-link" data-i18n="navStory">核心玩法</a>
+        <a href="#endings" class="nav-link" data-i18n="navEndings">三大结局</a>
       </nav>
       <div class="header-actions">
-        <button type="button" id="audio-toggle" class="btn-audio" aria-pressed="false" aria-label="Toggle background music" data-i18n="audioOff">Sound: Off</button>
-        <button type="button" id="lang-toggle" class="btn-lang" aria-label="Switch language">中文</button>
-        <a class="btn-amber btn-nav" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="navPlay">Play Free</a>
+        <button type="button" id="audio-toggle" class="btn-audio" aria-pressed="false" aria-label="Toggle background music" data-i18n="audioOff">氛围音：关</button>
+        <button type="button" id="lang-toggle" class="btn-lang" aria-label="Switch language">EN</button>
+        <a class="btn-amber btn-nav" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="navPlay">免费试玩</a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero + Live Playable Preview -->
-    <section class="hero" aria-label="Midnight Shift introduction and live scene preview">
+    <section class="hero" aria-label="深夜便利店介绍与互动舞台">
       <div class="hero-media" aria-hidden="true">
         <img class="hero-img hero-bg" src="assets/layers/s1-scene.webp" alt="">
         <div class="hero-rain"></div>
@@ -53,32 +54,50 @@
 
       <div class="container hero-inner">
         <div class="hero-head">
-          <h1 class="hero-title" data-i18n="heroTitle">Midnight Shift</h1>
-          <p class="hero-lead" data-i18n="heroLead">Rain outside, secrets at the register. One cup of hot cocoa can change who walks out alive before 4:00 a.m.</p>
+          <p class="hero-kicker" data-i18n="heroKicker">22:00 — 03:00 · 深夜治愈 × 都市微悬疑叙事 RPG</p>
+          <h1 class="hero-title" data-i18n="heroTitle">深夜便利店</h1>
+          <p class="hero-slogan" data-i18n="heroSlogan">“夜深了。便利店的灯，仍为夜归人亮着。”</p>
+          <p class="hero-lead" data-i18n="heroLead">在凌晨的街角守住一盏为孤独者留着的暖灯。消耗有限的同理心倾听夜归人的心事，将旧杂志里的线索两两关联，揭开十年前后街站的秘密。</p>
           <div class="hero-cta">
-            <a class="btn-amber btn-lg" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="heroCta">Play Free in Browser</a>
+            <a class="btn-amber btn-lg" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="heroCta">立即在浏览器免费游玩</a>
           </div>
         </div>
 
         <div class="hero-stage-wrap">
-          <div class="night-tabs" role="tablist" aria-label="Select a night to preview">
-            <button type="button" class="night-tab is-active" role="tab" aria-selected="true" aria-controls="scene-stage" data-night="0" data-i18n="tabNight1">Night One: Old Zhang</button>
-            <button type="button" class="night-tab" role="tab" aria-selected="false" aria-controls="scene-stage" data-night="1" data-i18n="tabNight2">Night Two: Xiaoya</button>
-            <button type="button" class="night-tab" role="tab" aria-selected="false" aria-controls="scene-stage" data-night="2" data-i18n="tabNight3">Night Three: Officer Chen</button>
+          <div class="night-tabs" role="tablist" aria-label="选择体验夜晚">
+            <button type="button" class="night-tab is-active" role="tab" aria-selected="true" aria-controls="scene-stage" data-night="0" data-i18n="tabNight1">第一夜：店主老张</button>
+            <button type="button" class="night-tab" role="tab" aria-selected="false" aria-controls="scene-stage" data-night="1" data-i18n="tabNight2">第二夜：雨夜小雅</button>
+            <button type="button" class="night-tab" role="tab" aria-selected="false" aria-controls="scene-stage" data-night="2" data-i18n="tabNight3">第三夜：巡警陈昊</button>
           </div>
 
           <div id="scene-stage" class="scene-viewport" role="tabpanel">
             <div class="scene-layers">
-              <img id="stage-bg" class="stage-layer stage-bg" src="assets/layers/s2-scene.webp" alt="Convenience store interior at night">
-              <img id="stage-mid" class="stage-layer stage-mid" src="assets/layers/s2-mid.webp" alt="Character standing near the checkout counter">
-              <img id="stage-near" class="stage-layer stage-near" src="assets/layers/s2-near.webp" alt="Checkout counter foreground">
+              <img id="stage-bg" class="stage-layer stage-bg" src="assets/layers/s2-scene.webp" alt="深夜便利店室内场景">
+              <img id="stage-mid" class="stage-layer stage-mid" src="assets/layers/s2-mid.webp" alt="柜台前的夜归人">
+              <img id="stage-near" class="stage-layer stage-near" src="assets/layers/s2-near.webp" alt="收银台前景">
+              <div id="stage-rain" class="stage-rain" aria-hidden="true"></div>
               <div class="stage-vignette" aria-hidden="true"></div>
+            </div>
+
+            <!-- 模拟游戏内 HUD 状态栏：同理心 + 背包 + 线索 -->
+            <div class="stage-hud" aria-label="值班状态栏">
+              <div class="hud-stat" title="同理心代表你的心力，倾听与安慰会消耗它">
+                <span class="hud-label" data-i18n="hudEmpathyLabel">同理心</span>
+                <div class="hud-bar-track" aria-hidden="true">
+                  <div id="hud-empathy-bar" class="hud-bar-fill" style="width: 75%;"></div>
+                </div>
+                <span id="hud-empathy-val" class="hud-val">75 / 100</span>
+              </div>
+              <div class="hud-badges">
+                <span id="hud-item-cocoa" class="hud-badge is-active" data-i18n="hudItemCocoa">随身：热可可</span>
+                <span id="hud-clue-map" class="hud-badge" data-i18n="hudClueMap">线索：未发现</span>
+              </div>
             </div>
 
             <div class="dialogue-box" aria-live="polite">
               <div class="dialogue-meta">
-                <span id="dialogue-speaker" class="dialogue-speaker">Old Zhang</span>
-                <span id="dialogue-time" class="dialogue-time">01:42 AM</span>
+                <span id="dialogue-speaker" class="dialogue-speaker">老张</span>
+                <span id="dialogue-time" class="dialogue-time">22:45 · 第一夜</span>
               </div>
               <p id="dialogue-text" class="dialogue-text"></p>
               <div id="dialogue-choices" class="dialogue-choices">
@@ -88,8 +107,9 @@
               <div id="dialogue-outcome" class="dialogue-outcome" hidden>
                 <p id="outcome-text" class="outcome-text"></p>
                 <div class="outcome-actions">
-                  <button type="button" id="choice-reset" class="choice-reset" data-i18n="resetChoice">Try the other choice</button>
-                  <a class="outcome-play" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="continueItch">Continue full shift on itch.io →</a>
+                  <button type="button" id="choice-reset" class="choice-reset" data-i18n="resetChoice">重选此夜回应</button>
+                  <button type="button" id="choice-next" class="choice-next" data-i18n="nextNightBtn">进入下一夜 →</button>
+                  <a class="outcome-play" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="continueItch">前往 itch.io 体验完整版 →</a>
                 </div>
               </div>
             </div>
@@ -102,91 +122,168 @@
     <section id="cast" class="section cast-section" aria-labelledby="cast-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="cast-heading" class="section-title" data-i18n="castTitle">Everyone who steps in from the rain has something to hide</h2>
-          <p class="section-lead" data-i18n="castLead">Five regulars cross your threshold between midnight and dawn. Remember their words carefully.</p>
+          <h2 id="cast-heading" class="section-title" data-i18n="castTitle">深夜便利店不只是卖东西的地方，更是给夜晚迷路的人一盏灯</h2>
+          <p class="section-lead" data-i18n="castLead">从晚上十点到凌晨三点，五位带着各自故事的夜归人先后推门而入。你的每一次倾听，都会在结局中被铭记。</p>
         </div>
 
         <div class="cast-grid">
           <article class="cast-card">
-            <img class="cast-portrait" src="assets/cast/laozhang.webp" alt="Old Zhang" loading="lazy">
+            <img class="cast-portrait" src="assets/cast/laozhang.webp" alt="老张" loading="lazy">
             <div class="cast-body">
               <div class="cast-header">
-                <h3 class="cast-name" data-i18n="cast1Name">Old Zhang</h3>
-                <span class="cast-role" data-i18n="cast1Role">Storekeeper</span>
+                <h3 class="cast-name" data-i18n="cast1Name">老张</h3>
+                <span class="cast-role" data-i18n="cast1Role">便利店店主</span>
               </div>
-              <p class="cast-quote" data-i18n="cast1Quote">"Take the register for three nights. Don't ask why the freezer stays locked after two."</p>
+              <p class="cast-quote" data-i18n="cast1Quote">“深夜便利店不只是卖东西的地方，更是给夜晚迷路的人一盏灯。”</p>
+              <p class="cast-note" data-i18n="cast1Note">二十年前也曾是加班夜归人。第一夜会交给你一杯温热的「热可可」，羁绊加深后还会拿出三十年前的手绘城市旧地图。</p>
             </div>
           </article>
 
           <article class="cast-card">
-            <img class="cast-portrait" src="assets/cast/xiaoya.webp" alt="Xiaoya" loading="lazy">
+            <img class="cast-portrait" src="assets/cast/xiaoya.webp" alt="小雅" loading="lazy">
             <div class="cast-body">
               <div class="cast-header">
-                <h3 class="cast-name" data-i18n="cast2Name">Xiaoya</h3>
-                <span class="cast-role" data-i18n="cast2Role">Midnight Regular</span>
+                <h3 class="cast-name" data-i18n="cast2Name">小雅</h3>
+                <span class="cast-role" data-i18n="cast2Role">雨夜少女</span>
               </div>
-              <p class="cast-quote" data-i18n="cast2Quote">"If someone in a blue raincoat asks whether I stopped by tonight, you didn't see me."</p>
+              <p class="cast-quote" data-i18n="cast2Quote">“所以我就在雨天出来走走。也许……也许她还在某个地方，也在看着这场雨吧。”</p>
+              <p class="cast-note" data-i18n="cast2Note">总在暴雨夜不打伞走进店里的高中生，隔窗望着街对面的「后街站」站牌。若在第二夜向她递出热可可，这份善意将被结局铭记。</p>
             </div>
           </article>
 
           <article class="cast-card">
-            <img class="cast-portrait" src="assets/cast/chen.webp" alt="Officer Chen" loading="lazy">
+            <img class="cast-portrait" src="assets/cast/chen.webp" alt="陈昊" loading="lazy">
             <div class="cast-body">
               <div class="cast-header">
-                <h3 class="cast-name" data-i18n="cast3Name">Officer Chen</h3>
-                <span class="cast-role" data-i18n="cast3Role">Night Patrol</span>
+                <h3 class="cast-name" data-i18n="cast3Name">陈昊 · 陈警官</h3>
+                <span class="cast-role" data-i18n="cast3Role">午夜巡警</span>
               </div>
-              <p class="cast-quote" data-i18n="cast3Quote">"Three witnesses gave three different timelines. Only your receipt log tells the truth."</p>
+              <p class="cast-quote" data-i18n="cast3Quote">“只要我还活着一天，我就不会放弃。那个女孩，还有她的父母，还有我女儿……他们都需要一个答案。”</p>
+              <p class="cast-note" data-i18n="cast3Note">从警二十年的片区刑警，第三夜来店喝黑咖啡。十年来他一直追查着「17 岁女孩在后街站失踪」的悬案。</p>
             </div>
           </article>
 
           <article class="cast-card">
-            <img class="cast-portrait" src="assets/cast/student.webp" alt="The Cram Student" loading="lazy">
+            <img class="cast-portrait" src="assets/cast/student.webp" alt="深夜备考学生" loading="lazy">
             <div class="cast-body">
               <div class="cast-header">
-                <h3 class="cast-name" data-i18n="cast4Name">The Cram Student</h3>
-                <span class="cast-role" data-i18n="cast4Role">3:00 AM Coffee</span>
+                <h3 class="cast-name" data-i18n="cast4Name">备考学生</h3>
+                <span class="cast-role" data-i18n="cast4Role">夜间插曲 · 凌晨复习</span>
               </div>
-              <p class="cast-quote" data-i18n="cast4Quote">"I only came in for black coffee, so why was that girl crying by the alley?"</p>
+              <p class="cast-quote" data-i18n="cast4Quote">“上……明天有考试……还有好多没复习完……睡不了……”</p>
+              <p class="cast-note" data-i18n="cast4Note">背着沉重书包在凌晨买能量饮料的高中生。在夜末插曲中与老张一起劝慰他，替他叫车回家好好睡一觉。</p>
             </div>
           </article>
 
           <article class="cast-card">
-            <img class="cast-portrait" src="assets/cast/drunk.webp" alt="The Late Commuter" loading="lazy">
+            <img class="cast-portrait" src="assets/cast/drunk.webp" alt="醉酒上班族" loading="lazy">
             <div class="cast-body">
               <div class="cast-header">
-                <h3 class="cast-name" data-i18n="cast5Name">The Late Commuter</h3>
-                <span class="cast-role" data-i18n="cast5Role">Last Train Home</span>
+                <h3 class="cast-name" data-i18n="cast5Name">醉酒上班族</h3>
+                <span class="cast-role" data-i18n="cast5Role">夜间插曲 · 失意夜归</span>
               </div>
-              <p class="cast-quote" data-i18n="cast5Quote">"Funny thing about umbrellas. People always leave them behind when they're running."</p>
+              <p class="cast-quote" data-i18n="cast5Quote">“对不起……让你们看笑话了……今天被公司裁员了……工作了十年的公司，说裁就裁……”</p>
+              <p class="cast-note" data-i18n="cast5Note">裁员当天偏偏赶上女儿生日，觉得无颜回家。递上一杯温水，陪他给家人报个平安再送他上车。</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Three Nights Story Hook -->
+    <!-- Three Nights Story & Mechanics -->
     <section id="story" class="section story-section" aria-labelledby="story-heading">
       <div class="container story-grid">
         <div class="story-visual">
-          <img src="assets/layers/s5-scene.webp" alt="Warmly lit convenience store counter against the midnight storm" loading="lazy">
+          <img src="assets/layers/s5-scene.webp" alt="清晨微光下的深夜便利店柜台" loading="lazy">
+          <div class="story-specs">
+            <span class="spec-pill" data-i18n="specEngine">WebGL 浏览器横屏 · 即开即玩</span>
+            <span class="spec-pill" data-i18n="specLang">简体中文 / English 实时切换</span>
+            <span class="spec-pill" data-i18n="specPlatform">支持 Web 与 Android 测试版</span>
+          </div>
         </div>
         <div class="story-copy">
-          <h2 id="story-heading" class="section-title" data-i18n="storyTitle">Small kindnesses, sharper lies, three ways to dawn</h2>
+          <h2 id="story-heading" class="section-title" data-i18n="storyTitle">有限的同理心，交织的旧线索，通往三种清晨</h2>
           <div class="story-pillars">
             <div class="pillar">
-              <h3 class="pillar-title" data-i18n="pillar1Title">Every choice echoes across shifts</h3>
-              <p class="pillar-desc" data-i18n="pillar1Desc">Handing over a warm drink, withholding a name, or checking the clock changes how regulars trust you on Night Three.</p>
+              <h3 class="pillar-title" data-i18n="pillar1Title">同理心即心力：把温柔留给最需要的人</h3>
+              <p class="pillar-desc" data-i18n="pillar1Desc">每一次共情与暖心回应都会消耗同理心，每夜结算恢复 25 点。如何在有限的心力中守护他人，也照顾好自己？</p>
             </div>
             <div class="pillar">
-              <h3 class="pillar-title" data-i18n="pillar2Title">Piece together contradictions in your notebook</h3>
-              <p class="pillar-desc" data-i18n="pillar2Desc">Review past conversations in the dialogue log and cross-check alibis before Officer Chen closes the file.</p>
+              <h3 class="pillar-title" data-i18n="pillar2Title">收集 4 条线索，两两关联核对十年悬案</h3>
+              <p class="pillar-desc" data-i18n="pillar2Desc">整理旧杂志时夹着的「后街站公交线路图」、雨夜窗外的站牌……在「线索记录」中两两关联，第三夜向陈警官提出关键核对。</p>
             </div>
             <div class="pillar">
-              <h3 class="pillar-title" data-i18n="pillar3Title">One sitting, three distinct endings</h3>
-              <p class="pillar-desc" data-i18n="pillar3Desc">Play the complete three-night vertical slice directly in your browser with instant English and Chinese switching.</p>
+              <h3 class="pillar-title" data-i18n="pillar3Title">三夜值守与夜末插曲，走向三种结局</h3>
+              <p class="pillar-desc" data-i18n="pillar3Desc">依据三位主角羁绊、最终同理心与「热可可」的去向，迎来「暖灯未熄」、「疲惫的夜归人」或「普通的清晨」。支持 120 条对话回看与章节回放。</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Endings Gallery -->
+    <section id="endings" class="section endings-section" aria-labelledby="endings-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" data-i18n="endingsEyebrow">ENDINGS ARCHIVE · 黎明结算图鉴</p>
+          <h2 id="endings-heading" class="section-title" data-i18n="endingsTitle">当凌晨三点的钟声走过，你会迎来哪一种天亮？</h2>
+          <p class="section-lead" data-i18n="endingsLead">三夜值守结束时，系统将根据三位主角的羁绊深度、你留存的同理心，以及那杯「热可可」的去向，定格属于你的清晨结局。</p>
+        </div>
+
+        <div class="endings-grid">
+          <!-- Ending 1: 暖灯未熄 -->
+          <article id="ending-card-warm" class="ending-card is-featured">
+            <div class="ending-cover">
+              <img src="assets/layers/s1-scene.webp" alt="暖灯未熄结局意象：亮着暖光的深夜街角便利店" loading="lazy">
+              <div class="ending-cover-scrim" aria-hidden="true"></div>
+              <span class="ending-tag is-warm" data-i18n="ending1Tag">结局 I · 真结局</span>
+              <span class="ending-route-badge" data-i18n="endingMatchedBadge">当前演示路线倾向</span>
+            </div>
+            <div class="ending-body">
+              <h3 class="ending-name" data-i18n="ending1Title">暖灯未熄</h3>
+              <p class="ending-desc" data-i18n="ending1Desc">即使倾注心力倾听每一个孤独的灵魂，你依然守住了内心的温度。那杯递出的热可可与被铭记的善意，让街角的暖灯照亮了所有夜归人的归途。</p>
+              <div class="ending-req">
+                <span class="ending-req-label" data-i18n="endingReqLabel">触发条件</span>
+                <p class="ending-req-text" data-i18n="ending1Req">三位主角羁绊均 ≥ 20、最终同理心 ≥ 25，且保留或已送出「热可可」</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ending 2: 疲惫的夜归人 -->
+          <article id="ending-card-weary" class="ending-card">
+            <div class="ending-cover">
+              <img src="assets/layers/s4-scene.webp" alt="疲惫的夜归人结局意象：雨后微凉的便利店窗景" loading="lazy">
+              <div class="ending-cover-scrim" aria-hidden="true"></div>
+              <span class="ending-tag is-cyan" data-i18n="ending2Tag">结局 II · 心力透支</span>
+              <span class="ending-route-badge" data-i18n="endingMatchedBadge">当前演示路线倾向</span>
+            </div>
+            <div class="ending-body">
+              <h3 class="ending-name" data-i18n="ending2Title">疲惫的夜归人</h3>
+              <p class="ending-desc" data-i18n="ending2Desc">你把太多的温柔与共情分给了深夜推门而入的陌生人，却在不知不觉中耗尽了自己的心力。当晨雾漫过街角，你也成了那个需要休息的夜归人。</p>
+              <div class="ending-req">
+                <span class="ending-req-label" data-i18n="endingReqLabel">触发条件</span>
+                <p class="ending-req-text" data-i18n="ending2Req">未达成「暖灯未熄」，且最终同理心 ≤ 62</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ending 3: 普通的清晨 -->
+          <article id="ending-card-ordinary" class="ending-card">
+            <div class="ending-cover">
+              <img src="assets/layers/s5-scene.webp" alt="普通的清晨结局意象：清晨微光下的收银台" loading="lazy">
+              <div class="ending-cover-scrim" aria-hidden="true"></div>
+              <span class="ending-tag is-neutral" data-i18n="ending3Tag">结局 III · 平静收尾</span>
+              <span class="ending-route-badge" data-i18n="endingMatchedBadge">当前演示路线倾向</span>
+            </div>
+            <div class="ending-body">
+              <h3 class="ending-name" data-i18n="ending3Title">普通的清晨</h3>
+              <p class="ending-desc" data-i18n="ending3Desc">你克制而平稳地完成了三夜值守，守住了自己的边界。城市在早班车的轰鸣中苏醒，昨晚的雨声与心事悄然退场，迎来了又一个寻常而安稳的清晨。</p>
+              <div class="ending-req">
+                <span class="ending-req-label" data-i18n="endingReqLabel">触发条件</span>
+                <p class="ending-req-text" data-i18n="ending3Req">未达成「暖灯未熄」，且最终同理心 &gt; 62</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -194,17 +291,17 @@
     <!-- Closing CTA -->
     <section class="section closing-section" aria-labelledby="closing-heading">
       <div class="container closing-inner">
-        <h2 id="closing-heading" class="section-title" data-i18n="closingTitle">The sliding doors just chimed. Your shift starts now.</h2>
-        <p class="section-lead" data-i18n="closingLead">No downloads or accounts required. Step behind the counter in your browser on itch.io.</p>
-        <a class="btn-amber btn-lg" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="closingCta">Play Free on itch.io</a>
+        <h2 id="closing-heading" class="section-title" data-i18n="closingTitle">便利店的灯还亮着，今晚的夜班由你值守。</h2>
+        <p class="section-lead" data-i18n="closingLead">无需下载安装，支持桌面浏览器横屏直接游玩，内置中英双语切换与本地自动存档。</p>
+        <a class="btn-amber btn-lg" href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="closingCta">前往 itch.io 免费游玩</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span data-i18n="footerCopy">Midnight Shift. A three-night narrative RPG playable in your browser.</span>
-      <a href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="footerLink">Open itch.io Page</a>
+      <span data-i18n="footerCopy">深夜便利店 Late Night Convenience Store · 三夜叙事向角色扮演游戏</span>
+      <a href="https://yunfeiliu1986.itch.io/late-night-convenience-store" target="_blank" rel="noopener noreferrer" data-i18n="footerLink">打开 itch.io 游戏主页</a>
     </div>
   </footer>
 

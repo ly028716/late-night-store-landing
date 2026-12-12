@@ -1,21 +1,22 @@
-# Midnight Shift | 2.5D Parallax Landing Page
+# 深夜便利店 | Late Night Convenience Store
 
-Official scroll-driven 2.5D parallax microsite for **Midnight Shift (深夜便利店 Web 版)**, a three-night narrative RPG built in Unity WebGL.
+Official interactive landing page for **深夜便利店 (Late Night Convenience Store)**, a three-night narrative RPG playable in the browser on itch.io.
 
-## Stack & Structure
+> “夜深了。便利店的灯，仍为夜归人亮着。”  
+> *"The night is deep. The convenience store's lights are still on for those returning late."*
 
-- `index.html`: Self-contained semantic markup for five parallax chapters and native `<dialog>` modals (Play Web Demo, Cast, About).
-- `styles.css`: Fixed 16:9 overscan stage, height-aware responsive typography, feathered contrast scrims, and reduced-motion rules.
-- `app.js`: Pure scroll-progress stage engine, pointer parallax, EN/中文 switcher, and deterministic Playwright QA hooks.
-- `assets/layers/`: Multi-plane 16:9 WebP assets (`z-scene`, `z-mid`, `z-near`).
-- `assets/cast/`: Character portrait thumbnails for the cast modal.
+## Features & Structure
+
+- `index.html`: Semantic markup for the midnight street hero, interactive three-night playable preview stage, late-night regulars cast roster (`#cast`), core mechanics (`#story`), three endings archive (`#endings`), and itch.io CTAs.
+- `styles.css`: Dark rainy-neon visual system, frosted sticky header, multi-layer scene viewport, HUD status bar, responsive breakpoints, and `prefers-reduced-motion` support.
+- `app.js`: Vanilla JS interactive engine featuring:
+  - **Three-Night Playable Slice**: Dynamic Empathy meter, Hot Cocoa item carry-over, Backstreet Stop clue tracking, and branching choices across Old Zhang, Xiaoya, and Officer Chen.
+  - **Endings Trajectory**: Live preview highlighting the matching dawn ending (*Warm Light Unextinguished*, *Weary Nightfarer*, or *An Ordinary Dawn*).
+  - **Bilingual Support**: Real-time `简体中文 / English` switching (`?lang=zh|en` and browser locale detection).
+  - **Ambient Audio**: Loopable BGM (`bgm.mp3`) with smooth fade-in/out and UI click feedback (`click.mp3`).
+- `assets/`: Multi-plane WebP scene layers (`s1`–`s5`), character portraits (`laozhang`, `xiaoya`, `chen`, `student`, `drunk`), and audio tracks.
 
 ## Local Preview
 
 ```bash
 npx serve .
-```
-
-## Deploy
-
-Zero build step required. Push to GitHub and deploy directly with Vercel or Cloudflare Pages (Output Directory: `.`).
